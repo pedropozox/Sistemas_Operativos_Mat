@@ -1,0 +1,36 @@
+2026/12/05 21:47:37| Processing Configuration File: ./lab_squid/squid.conf (depth 0)
+2026/12/05 21:47:37| Processing: http_port 127.0.0.1:3128
+2026/12/05 21:47:37| Processing: visible_hostname proxy-grupo4-lab
+2026/12/05 21:47:37| Processing: acl cliente_lab src 127.0.0.0/8
+2026/12/05 21:47:37| Processing: acl origen_lab dst 127.0.0.2/32
+2026/12/05 21:47:37| Processing: acl dominios_lab dstdomain .portal.test .bloqueado.test
+2026/12/05 21:47:37| Processing: acl puerto_lab port 18080
+2026/12/05 21:47:37| Processing: acl sitios_bloqueados dstdomain .bloqueado.test
+2026/12/05 21:47:37| Processing: acl Safe_ports port 80 443 18080
+2026/12/05 21:47:37| Processing: acl SSL_ports port 443
+2026/12/05 21:47:37| Processing: acl CONNECT method CONNECT
+2026/12/05 21:47:37| Processing: http_access deny !Safe_ports
+2026/12/05 21:47:37| Processing: http_access deny CONNECT !SSL_ports
+2026/12/05 21:47:37| Processing: http_access deny manager
+2026/12/05 21:47:37| Processing: http_access deny sitios_bloqueados
+2026/12/05 21:47:37| Processing: http_access allow cliente_lab origen_lab dominios_lab puerto_lab
+2026/12/05 21:47:37| Processing: http_access deny all
+2026/12/05 21:47:37| Processing: cache_mem 32 MB
+2026/12/05 21:47:37| Processing: maximum_object_size_in_memory 1 MB
+2026/12/05 21:47:37| Processing: cache_effective_user agent
+2026/12/05 21:47:37| Processing: hosts_file /workspace/scratch/43400cecf873/lab_squid/hosts
+2026/12/05 21:47:37| Processing: mime_table /workspace/scratch/43400cecf873/lab_setup/root/usr/share/squid/mime.conf
+2026/12/05 21:47:37| Processing: error_directory /workspace/scratch/43400cecf873/lab_setup/root/usr/share/squid/errors/en
+2026/12/05 21:47:37| Processing: icon_directory /workspace/scratch/43400cecf873/lab_setup/root/usr/share/squid/icons
+2026/12/05 21:47:37| Processing: unlinkd_program /workspace/scratch/43400cecf873/lab_setup/root/usr/lib/squid/unlinkd
+2026/12/05 21:47:37| Processing: pid_filename /workspace/scratch/43400cecf873/lab_squid/squid.pid
+2026/12/05 21:47:37| Processing: cache_log /workspace/scratch/43400cecf873/lab_squid/evidencias/cache.log
+2026/12/05 21:47:37| Processing: access_log stdio:/workspace/scratch/43400cecf873/lab_squid/evidencias/access.log
+2026/12/05 21:47:37| Processing: cache_store_log none
+2026/12/05 21:47:37| Processing: netdb_filename none
+2026/12/05 21:47:37| Processing: coredump_dir /workspace/scratch/43400cecf873/lab_squid
+2026/12/05 21:47:37| Processing: logfile_rotate 0
+2026/12/05 21:47:37| Processing: pinger_enable off
+2026/12/05 21:47:37| Processing: icp_port 0
+2026/12/05 21:47:37| Processing: htcp_port 0
+2026/12/05 21:47:37| Processing: shutdown_lifetime 0 seconds

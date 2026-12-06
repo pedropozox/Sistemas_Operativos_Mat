@@ -1,0 +1,15 @@
+Validacion real con ISC DHCP en Debian 13
+
+isc-dhcpd-4.4.3-P1
+
+$ dhcpd -t -cf dhcpd.conf
+Internet Systems Consortium DHCP Server 4.4.3-P1
+Copyright 2004-2022 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+Config file: dhcpd.conf
+Database file: /var/lib/dhcp/dhcpd.leases
+PID file: /var/run/dhcpd.pid
+
+Codigo de salida del proceso: 0
+Alcance: comprobacion de sintaxis; no inicia el servidor.

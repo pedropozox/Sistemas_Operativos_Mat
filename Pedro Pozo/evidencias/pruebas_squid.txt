@@ -1,0 +1,116 @@
+Script started on 2026-12-05 21:50:34-05:00 [COMMAND="bash /workspace/scratch/43400cecf873/render_work/04_squid_permitido.sh" TERM="xterm" TTY="/dev/pts/6" COLUMNS="132" LINES="29"]
+GRUPO 4 | PRUEBA 1: solicitud permitida por Squid
+
+$ curl -sS --max-time 5 --noproxy '' --proxy http://127.0.0.1:3128 --interface 127.0.0.3 -D - -o evidencias/respuesta-permitida.txt http://portal.test:18080/recurso-captura.txt
+HTTP/1.1 200 OK
+
+Server: OrigenGrupo4/1.0 Python/3.12.16
+
+Date: Sun, 06 Dec 2026 02:50:34 GMT
+
+Content-Type: text/plain; charset=utf-8
+
+Content-Length: 162
+
+Cache-Control: public, max-age=600
+
+Cache-Status: proxy-grupo4-lab;detail=mismatch
+
+Via: 1.1 proxy-grupo4-lab (squid/6.13)
+
+Connection: keep-alive
+
+
+
+
+$ cat evidencias/respuesta-permitida.txt
+Grupo 4 - Recurso HTTP de laboratorio
+Este contenido procede de un servidor HTTP real en 127.0.0.2:18080.
+Cache-Control permite conservarlo durante 600 segundos.
+
+$ tail -n 1 evidencias/access.log
+1796525434.296      1 127.0.0.3 TCP_MISS/200 469 GET http://portal.test:18080/recurso-captura.txt - HIER_DIRECT/127.0.0.2 text/plain
+
+[Fin de la comprobacion - terminal real] 
+
+Script started on 2026-12-05 21:50:34-05:00 [COMMAND="bash /workspace/scratch/43400cecf873/render_work/05_squid_cache.sh" TERM="xterm" TTY="/dev/pts/8" COLUMNS="132" LINES="29"]
+GRUPO 4 | PRUEBA 2: misma URL atendida desde cache
+
+$ curl -sS --max-time 5 --noproxy '' --proxy http://127.0.0.1:3128 --interface 127.0.0.3 -D - -o evidencias/respuesta-cache.txt http://portal.test:18080/recurso-captura.txt
+HTTP/1.1 200 OK
+
+Server: OrigenGrupo4/1.0 Python/3.12.16
+
+Date: Sun, 06 Dec 2026 02:50:34 GMT
+
+Content-Type: text/plain; charset=utf-8
+
+Content-Length: 162
+
+Cache-Control: public, max-age=600
+
+Age: 0
+
+Cache-Status: proxy-grupo4-lab;hit;detail=match
+
+Via: 1.1 proxy-grupo4-lab (squid/6.13)
+
+Connection: keep-alive
+
+
+
+
+$ tail -n 2 evidencias/access.log
+1796525434.296      1 127.0.0.3 TCP_MISS/200 469 GET http://portal.test:18080/recurso-captura.txt - HIER_DIRECT/127.0.0.2 text/plain
+1796525434.731      0 127.0.0.3 TCP_MEM_HIT/200 478 GET http://portal.test:18080/recurso-captura.txt - HIER_NONE/- text/plain
+
+[Fin de la comprobacion - terminal real] 
+
+Script started on 2026-12-05 21:50:35-05:00 [COMMAND="bash /workspace/scratch/43400cecf873/render_work/06_squid_bloqueado.sh" TERM="xterm" TTY="/dev/pts/10" COLUMNS="132" LINES="29"]
+GRUPO 4 | PRUEBA 3: sitio bloqueado por ACL
+
+$ curl -sS --max-time 5 --noproxy '' --proxy http://127.0.0.1:3128 --interface 127.0.0.3 -D - -o evidencias/respuesta-bloqueada.html http://bloqueado.test:18080/recurso-captura.txt
+HTTP/1.1 403 Forbidden
+
+Server: squid/6.13
+
+Mime-Version: 1.0
+
+Date: Sun, 06 Dec 2026 02:50:35 GMT
+
+Content-Type: text/html;charset=utf-8
+
+Content-Length: 1329
+
+X-Squid-Error: ERR_ACCESS_DENIED 0
+
+Cache-Status: proxy-grupo4-lab
+
+Via: 1.1 proxy-grupo4-lab (squid/6.13)
+
+Connection: keep-alive
+
+
+
+
+$ tail -n 1 evidencias/access.log
+1796525435.191      0 127.0.0.3 TCP_DENIED/403 1624 GET http://bloqueado.test:18080/recurso-captura.txt - HIER_NONE/- text/html
+
+[Fin de la comprobacion - terminal real] 
+
+Script started on 2026-12-05 21:50:35-05:00 [COMMAND="bash /workspace/scratch/43400cecf873/render_work/07_squid_registros.sh" TERM="xterm" TTY="/dev/pts/0" COLUMNS="132" LINES="27"]
+GRUPO 4 | REGISTROS REALES: proxy y servidor de origen
+
+$ tail -n 3 evidencias/access.log
+1796525434.296      1 127.0.0.3 TCP_MISS/200 469 GET http://portal.test:18080/recurso-captura.txt - HIER_DIRECT/127.0.0.2 text/plain
+1796525434.731      0 127.0.0.3 TCP_MEM_HIT/200 478 GET http://portal.test:18080/recurso-captura.txt - HIER_NONE/- text/plain
+1796525435.191      0 127.0.0.3 TCP_DENIED/403 1624 GET http://bloqueado.test:18080/recurso-captura.txt - HIER_NONE/- text/html
+
+$ cat evidencias/origen.log
+Origen HTTP REAL: 127.0.0.2:18080; acceso limitado a loopback
+2026-12-06T02:50:34.295490+00:00 127.0.0.1 "GET /recurso-captura.txt HTTP/1.1" 200 -
+
+El origen recibio un GET: la segunda respuesta fue una copia en cache.
+El dominio bloqueado fue rechazado antes de llegar al origen.
+
+[Fin de la comprobacion - terminal real] 

@@ -1,0 +1,5 @@
+1796525426.439      0 127.0.0.1 NONE_NONE/000 0 - error:transaction-end-before-headers - HIER_NONE/- -
+1796525432.710      0 127.0.0.1 NONE_NONE/000 0 - error:transaction-end-before-headers - HIER_NONE/- -
+1796525434.296      1 127.0.0.3 TCP_MISS/200 469 GET http://portal.test:18080/recurso-captura.txt - HIER_DIRECT/127.0.0.2 text/plain
+1796525434.731      0 127.0.0.3 TCP_MEM_HIT/200 478 GET http://portal.test:18080/recurso-captura.txt - HIER_NONE/- text/plain
+1796525435.191      0 127.0.0.3 TCP_DENIED/403 1624 GET http://bloqueado.test:18080/recurso-captura.txt - HIER_NONE/- text/html
