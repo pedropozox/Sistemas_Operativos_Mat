@@ -7,11 +7,11 @@
 
 ## 1. Introducción
 
-Cuando conectamos una computadora a una red, esperamos que pueda comunicarse sin tener que ajustar cada dato a mano. Para conseguirlo necesita una IP, una máscara, una puerta de enlace y servidores DNS. En una oficina con varios equipos, configurar todo manualmente toma tiempo y aumenta la posibilidad de equivocarse.
+Al conectar una computadora a una red, normalmente esperamos que tenga conexión sin hacer muchos ajustes. Sin embargo, el equipo necesita una dirección IP, una máscara, una puerta de enlace y servidores DNS. Configurar esos datos en una sola computadora puede ser sencillo, pero hacerlo en todos los equipos de una oficina toma tiempo y es fácil equivocarse.
 
-DHCP ayuda a resolver esa tarea al entregar la configuración de forma automática. Squid se ocupa de otra parte: recibe las solicitudes web, aplica reglas de acceso, registra lo ocurrido y puede guardar algunas respuestas en caché. Ambos servicios se complementan, aunque recibir una IP no configura el proxy ni asegura una salida a Internet. [1](#ref-1), [10](#ref-10)
+Para eso sirve DHCP: entrega la configuración de red de forma automática. Squid cumple otra función, ya que recibe las solicitudes web y decide cuáles permite según las reglas configuradas. También registra los accesos y puede guardar algunas respuestas en caché para usarlas después. Los dos servicios pueden trabajar en la misma red, pero hay que configurarlos por separado: recibir una IP mediante DHCP no activa el proxy ni garantiza tener Internet. [1](#ref-1), [10](#ref-10)
 
-En este trabajo explicamos cómo funcionan y proponemos un ejemplo para una oficina. También analizamos capturas reales de un laboratorio de apoyo: en DHCP se revisó la sintaxis de la configuración y en Squid se probaron el acceso, la caché y el bloqueo. Las instrucciones para Ubuntu se incluyen como guía y se distinguen de esas pruebas.
+En este informe explicamos ambos servicios con un ejemplo de oficina y revisamos las capturas de un laboratorio de apoyo. En DHCP se comprobó la sintaxis del archivo de configuración; en Squid se hicieron solicitudes HTTP para observar un acceso permitido, una respuesta desde caché y un bloqueo. También incluimos una guía para Ubuntu, dejando claro que esos comandos de instalación no son las pruebas que aparecen en las capturas. Mi aporte personal se concentra en el análisis de los resultados de Squid.
 
 ## 2. Objetivos
 
@@ -26,13 +26,13 @@ En este trabajo explicamos cómo funcionan y proponemos un ejemplo para una ofic
 
 ### 3.1. DHCP y la configuración automática
 
-DHCP significa *Dynamic Host Configuration Protocol*, o protocolo de configuración dinámica de hosts. Su función es entregar los datos de red a los equipos que tienen activada la configuración automática. El administrador prepara esos datos en el servidor y los clientes los solicitan al conectarse. Esto facilita añadir o cambiar equipos de lugar y reduce los errores de escritura, aunque sigue siendo necesario configurar bien el servidor. [1](#ref-1)
+DHCP significa *Dynamic Host Configuration Protocol*, o protocolo de configuración dinámica de hosts. Cuando un equipo tiene activada la configuración automática, puede pedirle al servidor los datos que necesita para conectarse. El administrador los define una vez en el servidor, en lugar de escribirlos en cada computadora. Esto facilita añadir equipos o cambiarlos de lugar, aunque un error en la configuración del servidor también puede afectar a los clientes. [1](#ref-1)
 
 Aquí se explica **DHCPv4**, que utiliza UDP: el servidor trabaja con el puerto **67** y el cliente con el **68**. DHCPv6 tiene sus propios mensajes y no sigue el mismo esquema DORA. [2](#ref-2)
 
 ### 3.2. Proceso DORA
 
-DORA permite recordar los cuatro mensajes de una asignación inicial:
+DORA es una forma de recordar los cuatro mensajes que se intercambian al obtener una configuración por primera vez:
 
 | Paso | Mensaje | Qué sucede |
 |---|---|---|
@@ -64,19 +64,19 @@ Offer y ACK pueden enviarse por difusión o unicast. Para renovar, normalmente b
 | Puerta de enlace | `192.168.50.1` | Señala el router al que se envía el tráfico hacia otras redes. |
 | DNS | `1.1.1.1` y `8.8.8.8` | Ayuda a traducir los nombres de dominio a direcciones. |
 
-La IP ocupa un campo del mensaje; la máscara, la puerta de enlace y los DNS se entregan mediante opciones DHCP. Esos datos deben apuntar a servicios que existan y sean accesibles: indicar una dirección de DNS o de gateway no hace que el servidor DHCP cumpla esas funciones. [3](#ref-3)
+La IP va en un campo del mensaje, mientras que la máscara, la puerta de enlace y los DNS se envían como opciones DHCP. Aquí hay una diferencia que conviene tener clara: DHCP informa al cliente qué gateway o DNS debe usar, pero no se convierte en esos servicios por incluir sus direcciones. Esas direcciones tienen que corresponder a servicios que funcionen y sean accesibles. [3](#ref-3)
 
 ### 3.4. Rango, concesión y reserva
 
-El **rango o pool** es el conjunto de IP que el servidor puede repartir. Para el ejemplo se usan las direcciones desde `192.168.50.100` hasta `192.168.50.150`. Son **51 direcciones**, porque se incluyen los dos extremos. Las IP de los equipos de infraestructura se mantienen fuera del rango.
+El **rango o pool** reúne las IP que el servidor puede repartir. En el ejemplo va de `192.168.50.100` a `192.168.50.150`: son **51 direcciones**, contando la primera y la última. Las direcciones de los equipos de infraestructura quedan fuera de ese rango para evitar que se asignen a otros clientes.
 
-El **lease o concesión** indica cuánto tiempo puede utilizarse una IP. En la propuesta, el tiempo predeterminado es de 3.600 segundos y el máximo de 7.200. El cliente intenta renovar antes de que termine ese plazo. Renovar no significa cambiar de dirección; puede seguir utilizando la misma. [4](#ref-4)
+El **lease o concesión** es el tiempo durante el cual el cliente puede usar una IP. Para la propuesta se eligieron 3.600 segundos como tiempo predeterminado y 7.200 como máximo. Antes de que se venza la concesión, el cliente intenta renovarla. Esto no significa que tenga que recibir otra dirección; puede conservar la que ya estaba usando. [4](#ref-4)
 
 Una **reserva por MAC** permite que un dispositivo reciba una IP concreta aunque use DHCP. Por ejemplo, la impresora con MAC `02:00:00:00:00:10` recibiría `192.168.50.10`. En esta configuración de ISC DHCP, la reserva queda fuera del pool para no repartirla como dirección dinámica. La MAC indicada es de ejemplo y debe cambiarse por la del dispositivo. [5](#ref-5)
 
 ### 3.5. ¿Qué es un proxy?
 
-Un proxy funciona como intermediario: recibe la solicitud del cliente y la lleva al servidor de destino. En una organización permite reunir las reglas de navegación en un solo lugar, registrar solicitudes y evitar ciertas descargas repetidas. **Squid** ofrece estas funciones de proxy y caché web. El ahorro depende del contenido y de sus condiciones de almacenamiento, ya que no todas las páginas pueden guardarse. [10](#ref-10)
+Un proxy es un intermediario entre el cliente y el servidor al que quiere acceder. El cliente le envía la solicitud y el proxy la gestiona. **Squid** permite aplicar reglas de navegación, registrar los accesos y guardar ciertas respuestas en caché. Esto puede evitar que se descargue varias veces el mismo recurso, aunque no todas las páginas permiten guardar o reutilizar su contenido. [10](#ref-10)
 
 | Tipo | Funcionamiento | Ejemplo de uso |
 |---|---|---|
@@ -88,7 +88,7 @@ Para un proxy transparente hacen falta ajustes en la red; instalar Squid no bast
 
 ### 3.6. ACL y decisión de acceso
 
-Las **ACL** permiten definir condiciones, como la IP del cliente, el dominio que solicita o el puerto de destino. Escribir una línea `acl` solo establece qué se va a comprobar. La decisión se toma con `http_access allow` o `http_access deny`. Squid revisa las reglas en orden y se queda con la primera que coincide; por eso, el bloqueo de un sitio debe ir antes de una autorización general que también lo permita. [12](#ref-12)
+Las **ACL** describen condiciones que Squid puede reconocer, por ejemplo, la IP del cliente, el dominio solicitado o el puerto de destino. Una línea `acl` no permite ni bloquea nada por sí sola; esa decisión se indica con `http_access allow` o `http_access deny`. El orden importa porque Squid aplica la primera regla que coincide. Si se permite el acceso de forma general antes de bloquear un sitio, la solicitud puede quedar autorizada antes de llegar al bloqueo. [12](#ref-12)
 
 ```mermaid
 flowchart TD
@@ -108,17 +108,17 @@ flowchart TD
 
 ### 3.7. Caché, registros y HTTPS
 
-La caché guarda respuestas que pueden volver a utilizarse. Si Squid tiene una copia válida, puede entregarla sin descargar otra vez el recurso. Para decidirlo considera las cabeceras HTTP, la vigencia y su configuración. En el laboratorio se usó `Cache-Control: public, max-age=600`: permite almacenar la respuesta en una caché compartida y mantenerla fresca durante 600 segundos, siempre que se cumplan las demás condiciones. [16](#ref-16)
+La idea de la caché es aprovechar una respuesta que ya se obtuvo. Si Squid conserva una copia válida, puede entregarla sin pedir otra vez el recurso al servidor de origen. Para hacerlo revisa las cabeceras HTTP, la vigencia de la respuesta y su propia configuración. En el laboratorio, el recurso tenía `Cache-Control: public, max-age=600`, que permite guardarlo en una caché compartida y considerarlo fresco durante 600 segundos, siempre que se cumplan las demás condiciones. [16](#ref-16)
 
-Los registros ayudan a entender lo ocurrido. `access.log` recoge las transacciones y `cache.log` sirve para revisar problemas del servicio. En los accesos pueden aparecer `TCP_MISS`, cuando no se utiliza una copia disponible; `TCP_MEM_HIT`, cuando la respuesta sale de la memoria; y `TCP_DENIED`, cuando se rechaza el acceso. A estos resultados se añade el código HTTP, por ejemplo `200` o `403`. [14](#ref-14)
+Para saber qué hizo Squid, no basta con mirar si una página abrió. En `access.log` quedan las transacciones, mientras que `cache.log` ayuda a revisar problemas del servicio. En los accesos podemos encontrar `TCP_MISS`, si no se utilizó una copia de caché; `TCP_MEM_HIT`, si la respuesta salió de la memoria; o `TCP_DENIED`, si se rechazó la solicitud. Junto a ese resultado aparece el código HTTP, como `200` o `403`. [14](#ref-14)
 
-HTTPS requiere una aclaración: el proxy explícito suele abrir un túnel **CONNECT**. Puede controlar el destino solicitado, pero no ve las rutas, contraseñas ni el contenido cifrado que circula dentro. Por ello, tampoco almacena esas páginas como si fueran HTTP visible. Inspeccionar TLS exige otros ajustes y una arquitectura diferente, que no se utilizan en esta práctica. [15](#ref-15)
+Con HTTPS la situación cambia. Un proxy explícito normalmente abre un túnel **CONNECT**: puede controlar el destino solicitado, pero el contenido que pasa por el túnel sigue cifrado. No ve las rutas, las contraseñas ni el contenido de las páginas, y tampoco lo guarda como si fuera HTTP visible. La inspección de TLS requiere otros ajustes y una arquitectura diferente; eso no se hizo en esta práctica. [15](#ref-15)
 
 ## 4. Paquetes, comandos y configuración
 
 ### 4.1. Comandos y archivos solicitados
 
-Esta guía está pensada para Ubuntu con `systemd`. Los comandos explican cómo se administran los servicios; **no son las salidas de las capturas** del laboratorio.
+Los siguientes comandos sirven como guía para Ubuntu con `systemd`. Explican cómo instalar y administrar los servicios, pero **no son las salidas de las capturas** del laboratorio.
 
 | Elemento | Qué hace |
 |---|---|
@@ -134,7 +134,7 @@ Estas rutas y paquetes se describen en las guías de Ubuntu. [6](#ref-6), [17](#
 
 ### 4.2. Configuración de ISC DHCP
 
-El primer paso es preparar una red aislada, reconocer la interfaz y dar una IP fija al servidor. Si la red ya tiene DHCP, hay que coordinar cualquier cambio antes de activar otro servidor.
+Antes de configurar DHCP hay que preparar una red aislada, identificar la interfaz que se va a usar y asignar una IP fija al servidor. Si ya existe un servidor DHCP en la red, primero se debe coordinar el cambio para no poner otro a repartir direcciones sin control.
 
 ```bash
 sudo apt update
@@ -226,7 +226,7 @@ http_access allow localnet
 http_access deny all
 ```
 
-Antes de incorporar este bloque hay que revisar las reglas existentes y los archivos incluidos. Pegarlo al final puede no surtir efecto si una regla anterior ya resuelve la solicitud. Además, repetir una ACL con el mismo nombre puede añadir valores a la definición que ya existe. [12](#ref-12)
+Antes de añadir este bloque, hay que leer las reglas que ya tiene el archivo y revisar los archivos incluidos. Pegarlo al final no garantiza que se aplique: una regla anterior puede haber permitido o rechazado la solicitud. También hay que cuidar los nombres, porque repetir una ACL puede añadir valores a la definición existente. [12](#ref-12)
 
 `src` identifica la red del cliente y `dstdomain` compara el dominio solicitado. El punto que aparece al inicio incluye ese dominio y sus subdominios. Las ACL `all`, `CONNECT`, `manager`, `to_localhost` y `to_linklocal` ya están definidas en las versiones señaladas. [13](#ref-13)
 
@@ -239,13 +239,13 @@ systemctl status squid
 sudo tail -n 20 /var/log/squid/access.log
 ```
 
-Con `-k parse` se revisan los ajustes antes de reiniciar. Si aparecen errores, deben corregirse primero. Esta revisión no sustituye una prueba de navegación. Para ver qué solicitudes está procesando Squid, `tail -n 20` muestra las veinte líneas más recientes del registro. [17](#ref-17), [19](#ref-19)
+El comando con `-k parse` permite revisar la configuración antes de reiniciar Squid. Si muestra un error, hay que corregirlo primero. Aunque la configuración pase esa revisión, todavía falta probar una solicitud y comprobar el resultado. Para revisar los accesos recientes, `tail -n 20` muestra las últimas veinte líneas del registro. [17](#ref-17), [19](#ref-19)
 
 ## 5. Ejemplo de uso
 
 ### 5.1. Propuesta para una oficina
 
-Pensemos en una oficina que necesita conectar nuevas computadoras sin asignar cada IP a mano y, al mismo tiempo, controlar parte de su navegación. La distribución propuesta sería la siguiente:
+Para relacionar los dos servicios, podemos pensar en una oficina donde se conectan nuevas computadoras y se necesita controlar el acceso a ciertos sitios. DHCP se encargaría de entregar los datos de red y Squid aplicaría las reglas a las solicitudes que pasen por él. Esta sería la distribución propuesta:
 
 | Recurso | Dirección o rango propuesto |
 |---|---|
@@ -273,7 +273,7 @@ curl --noproxy '' -x http://192.168.50.2:3128 -I http://example.org/
 
 ### 5.2. Alcance de las capturas reales
 
-Las capturas se obtuvieron en un **laboratorio de apoyo preparado para este informe**, sobre Debian 13. Muestran comandos ejecutados en una terminal real y no proceden de la computadora del estudiante. La fecha de las cabeceras está en GMT: las 02:50 del 6 de diciembre corresponden a las 21:50 del 5 de diciembre en Ecuador continental.
+Las capturas que analizamos vienen de un **laboratorio de apoyo preparado para este informe**, con Debian 13. Son salidas de comandos ejecutados en una terminal real; no se tomaron en mi computadora. En las cabeceras aparece la hora GMT, por eso las 02:50 del 6 de diciembre corresponden a las 21:50 del 5 de diciembre en Ecuador continental.
 
 | Aspecto | Qué se comprobó |
 |---|---|
@@ -288,43 +288,43 @@ La red `192.168.50.0/24` es la propuesta para la oficina; el laboratorio usó lo
 
 ![Configuración DHCP real con pool, opciones y reserva](capturas/01_dhcp_configuracion.png)
 
-*Aquí se ve el archivo que se revisó, con el rango dinámico y la reserva ubicada fuera del pool. El contenido está en [dhcpd.conf](evidencias/dhcpd.conf).*
+*En esta captura se puede revisar el rango que DHCP repartiría y la reserva de la impresora, que queda fuera del pool. El archivo completo está en [dhcpd.conf](evidencias/dhcpd.conf).*
 
 #### Captura 2. Validación real de DHCP
 
 ![Validación de sintaxis mediante el ejecutable ISC DHCP](capturas/02_dhcp_validacion.png)
 
-*El comando `dhcpd -t -cf` terminó con código `0`: la sintaxis fue aceptada. Esta comprobación no demuestra que se haya entregado una IP. Se adjunta la [salida completa](evidencias/validacion_dhcp.txt).*
+*El comando `dhcpd -t -cf` terminó con código `0`, así que aceptó la sintaxis del archivo. Esto permite decir que la configuración pasó esa revisión, pero no que un cliente haya recibido una IP. La [salida completa](evidencias/validacion_dhcp.txt) muestra el resultado.*
 
 #### Captura 3. Configuración real de Squid del laboratorio
 
 ![Configuración de Squid utilizada en las pruebas locales](capturas/03_squid_configuracion.png)
 
-*La imagen muestra las primeras 22 líneas del archivo, donde están las ACL usadas para el proxy local, el origen y el dominio bloqueado. El resto puede revisarse en la [configuración del laboratorio](evidencias/squid-laboratorio.conf).*
+*Aquí aparecen las primeras 22 líneas de la configuración de Squid. Se ven las ACL del cliente local, del servidor de origen y del dominio bloqueado. El resto del archivo está en la [configuración del laboratorio](evidencias/squid-laboratorio.conf).*
 
 #### Captura 4. Acceso permitido
 
 ![Respuesta HTTP 200 al recurso permitido mediante Squid](capturas/04_squid_permitido.png)
 
-*El primer GET a `portal.test` recibió `200`. En el registro aparece `TCP_MISS`, porque Squid fue al servidor de origen para obtener el recurso.*
+*La primera solicitud GET a `portal.test` recibió un código `200`. Eso muestra que el acceso funcionó. Al mirar el registro aparece `TCP_MISS`, que en esta prueba indica que Squid tuvo que buscar el recurso en el servidor de origen.*
 
 #### Captura 5. Respuesta desde caché
 
 ![Segunda solicitud atendida por la memoria caché de Squid](capturas/05_squid_cache.png)
 
-*Al repetir el GET, la respuesta fue `200` con `TCP_MEM_HIT`. El recurso tenía `Cache-Control: public, max-age=600`. El registro del origen muestra un solo GET durante la secuencia, lo que respalda que la segunda respuesta salió de la caché.*
+*En la segunda solicitud se pidió el mismo recurso y volvió a llegar un `200`. La diferencia está en `TCP_MEM_HIT`: esta vez Squid respondió desde la memoria caché. El recurso permitía guardarse mediante `Cache-Control: public, max-age=600`. Además, en el registro del origen solo aparece un GET durante la secuencia, lo que respalda que no fue necesario descargarlo otra vez.*
 
 #### Captura 6. Acceso bloqueado
 
 ![Respuesta HTTP 403 para el dominio bloqueado](capturas/06_squid_bloqueado.png)
 
-*La petición a `bloqueado.test` recibió `403`. La entrada `TCP_DENIED` permite comprobar que Squid rechazó el acceso según la regla configurada.*
+*Al pedir el recurso de `bloqueado.test`, la respuesta cambió a `403`. La entrada `TCP_DENIED` confirma que Squid rechazó la solicitud por la regla de acceso configurada. Por eso, en este caso el bloqueo es el resultado esperado de la prueba.*
 
 #### Captura 7. Comparación de registros
 
 ![Registros reales de Squid y del servidor de origen](capturas/07_squid_registros.png)
 
-*Al comparar los tres GET se entiende cómo respondió el proxy en cada caso. Se incluyen [access.log](evidencias/access.log), el [registro del origen](evidencias/origen.log) y las [salidas de las pruebas](evidencias/pruebas_squid.txt).*
+*Los registros permiten comparar las tres solicitudes en el mismo lugar: la primera llegó al origen, la segunda se atendió desde caché y la tercera fue rechazada. Para revisar el detalle están [access.log](evidencias/access.log), el [registro del origen](evidencias/origen.log) y las [salidas de las pruebas](evidencias/pruebas_squid.txt).*
 
 | Prueba | Resultado observado | Qué significa |
 |---|---|---|
@@ -332,9 +332,9 @@ La red `192.168.50.0/24` es la propuesta para la oficina; el laboratorio usó lo
 | Segundo GET al mismo recurso | `TCP_MEM_HIT/200` | La respuesta se entregó desde la memoria caché. |
 | GET al dominio bloqueado | `TCP_DENIED/403` | La regla de acceso rechazó la petición. |
 
-En el archivo completo también hay dos entradas `NONE_NONE/000`. Corresponden a conexiones TCP que se abrieron para revisar la disponibilidad del puerto y se cerraron sin enviar HTTP. No forman parte de los tres GET.
+En el archivo completo aparecen también dos entradas `NONE_NONE/000`. Son conexiones TCP que se abrieron para comprobar si el puerto estaba disponible y se cerraron sin enviar una solicitud HTTP. Hay que distinguirlas de los tres GET que se analizaron.
 
-Las pruebas permiten comprobar esos comportamientos en el entorno descrito. No se evaluó el rendimiento bajo carga, la inspección de HTTPS ni la comunicación entre computadoras distintas.
+Estos resultados corresponden al laboratorio descrito. No se hicieron pruebas de rendimiento con muchos clientes, inspección de HTTPS ni comunicación entre computadoras distintas, por lo que las capturas no permiten sacar conclusiones sobre esos casos.
 
 ## 6. Seguridad y buenas prácticas
 
@@ -352,7 +352,7 @@ Es recomendable guardar una copia antes de cambiar la configuración, actualizar
 
 ## 7. Problemas comunes y soluciones
 
-Cuando algo falla, conviene empezar por el síntoma y revisar los datos relacionados. Esta tabla resume algunos puntos de partida:
+Si el servicio no funciona como se esperaba, lo primero es identificar qué está fallando. No es lo mismo que DHCP no arranque a que un cliente tenga IP pero no pueda navegar. Estos son algunos problemas que se pueden revisar:
 
 | Problema | Qué revisar |
 |---|---|
@@ -378,19 +378,21 @@ sudo journalctl -u squid --no-pager -n 30
 
 ## 8. Mi aporte personal
 
-Mi parte se enfocó en **revisar las pruebas de Squid** y entender qué mostraba cada solicitud. Me pareció útil comparar la respuesta con el registro, porque una página que abre no explica por sí sola de dónde se obtuvo su contenido.
+Mi aporte fue **analizar las pruebas de Squid** a partir de las capturas y los registros del laboratorio. Me concentré en las tres solicitudes: la permitida, la que se respondió desde caché y la bloqueada. Para entenderlas, comparé lo que recibió el cliente con lo que aparecía en `access.log`.
 
-La diferencia entre el primer `TCP_MISS/200` y el siguiente `TCP_MEM_HIT/200` me ayudó a comprender cuándo Squid busca un recurso en el origen y cuándo aprovecha una copia. El registro del origen, con un solo GET, reforzó esa explicación. También revisé el `TCP_DENIED/403` del sitio bloqueado para comprobar cómo se reflejaba una regla de acceso.
+Lo que más me ayudó fue comparar las dos solicitudes al sitio permitido. Las dos devolvieron `200`, así que, mirando solo ese código, parecían iguales. Sin embargo, la primera quedó como `TCP_MISS/200` y la segunda como `TCP_MEM_HIT/200`. Ahí se ve la diferencia: en la primera Squid obtuvo el recurso del origen y en la segunda usó la copia que tenía en memoria. El único GET que aparece en el registro del origen también respalda esa explicación.
 
-Lo que más me quedó de este análisis es que instalar un servicio no basta para decir que funciona bien. Hay que mirar **qué se configuró, qué recibió el cliente y qué quedó registrado**. También aprendí a reconocer el alcance de la evidencia: estas pruebas muestran HTTP local y no permiten sacar las mismas conclusiones sobre todo el tráfico HTTPS.
+En la prueba del sitio bloqueado, revisé el `TCP_DENIED/403` junto con la regla de acceso. En este caso, recibir un error era justamente lo que se esperaba, porque el objetivo era impedir esa solicitud. Comparar la configuración con la respuesta y el registro me permitió entender mejor cómo se comprueba una ACL.
+
+De este análisis me queda que ver una página abierta no es suficiente para explicar cómo trabajó el proxy. Hay que revisar **qué se configuró, qué recibió el cliente y qué quedó registrado**. También es necesario decir hasta dónde llegan las pruebas: yo analicé resultados de HTTP en un laboratorio local, no una red de varias computadoras ni tráfico HTTPS inspeccionado.
 
 ## 9. Conclusiones
 
-DHCP evita configurar los datos de red equipo por equipo y facilita la administración cuando se incorporan más computadoras. Para que funcione correctamente hay que definir bien el rango, las concesiones y las reservas, además de coordinar los servidores. Los cuatro mensajes de DORA ayudan a entender cómo empieza la asignación.
+DHCP facilita la conexión de los equipos porque evita escribir los datos de red en cada computadora. Aun así, el servidor necesita una configuración bien pensada: un rango disponible, tiempos de concesión adecuados y reservas que no se mezclen con las direcciones dinámicas del ejemplo. El proceso DORA permite entender cómo un cliente solicita y recibe esa configuración.
 
-En Squid, las reglas de acceso y su orden son tan importantes como la instalación. Una autorización muy amplia puede hacer que un bloqueo posterior no se aplique. La caché también resulta útil, pero depende de que el recurso permita guardar y reutilizar su respuesta.
+En Squid, las pruebas muestran por qué es útil revisar las respuestas junto con los registros. Un `200` puede venir del servidor de origen o de una copia en caché, y un `403` puede indicar que la regla de bloqueo está funcionando como se esperaba. También hay que cuidar el orden de las reglas: una autorización general puede impedir que se llegue a evaluar un bloqueo escrito después. La caché, por su parte, depende de que la respuesta permita guardarse y reutilizarse.
 
-El laboratorio permitió revisar una configuración DHCP válida y observar en Squid un acceso permitido, una respuesta desde caché y un bloqueo. La validación de DHCP se limitó a la sintaxis, mientras que las pruebas de Squid fueron solicitudes HTTP locales. Tener clara esa diferencia permite explicar los resultados sin atribuirles más de lo que realmente se comprobó.
+Para cerrar, hay que separar lo que se explicó de lo que se comprobó. En DHCP se validó la sintaxis de una configuración; no se demostró la entrega de IP a un cliente. En Squid sí se observaron solicitudes HTTP reales, pero dentro de un laboratorio local. Con ese alcance, las evidencias permiten explicar el acceso permitido, el uso de caché y el bloqueo, sin afirmar que se probó una red completa.
 
 ## 10. Referencias
 
