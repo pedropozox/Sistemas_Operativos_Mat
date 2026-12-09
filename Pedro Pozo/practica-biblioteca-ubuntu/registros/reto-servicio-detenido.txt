@@ -1,0 +1,20 @@
+HTTP con servicio detenido: 502
+○ biblioteca.service - Entre lineas - Biblioteca de Pedro Pozo
+     Loaded: loaded (/etc/systemd/system/biblioteca.service; enabled; preset: enabled)
+     Active: inactive (dead) since Mon 2026-12-07 09:48:12 -05; 41ms ago
+   Duration: 2.261s
+    Process: 5638 ExecStart=/opt/biblioteca/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --access-logfile - --error-logfile - app:app (code=exited, status=0/SUCCESS)
+   Main PID: 5638 (code=exited, status=0/SUCCESS)
+        CPU: 986ms
+
+Dec 07 09:48:09 ubuntu-server gunicorn[5639]: [2026-12-07 09:48:09 -0500] [5639] [INFO] Booting worker with pid: 5639
+Dec 07 09:48:09 ubuntu-server gunicorn[5640]: [2026-12-07 09:48:09 -0500] [5640] [INFO] Booting worker with pid: 5640
+Dec 07 09:48:11 ubuntu-server gunicorn[5639]: 127.0.0.1 - - [07/Dec/2026:09:48:11 -0500] "GET /api/health HTTP/1.0" 200 12 "-" "curl/8.5.0"
+Dec 07 09:48:11 ubuntu-server gunicorn[5638]: [2026-12-07 09:48:11 -0500] [5638] [INFO] Handling signal: term
+Dec 07 09:48:11 ubuntu-server gunicorn[5639]: [2026-12-07 09:48:11 -0500] [5639] [INFO] Worker exiting (pid: 5639)
+Dec 07 09:48:11 ubuntu-server systemd[1]: Stopping biblioteca.service - Entre lineas - Biblioteca de Pedro Pozo...
+Dec 07 09:48:11 ubuntu-server gunicorn[5640]: [2026-12-07 09:48:11 -0500] [5640] [INFO] Worker exiting (pid: 5640)
+Dec 07 09:48:12 ubuntu-server gunicorn[5638]: [2026-12-07 09:48:12 -0500] [5638] [INFO] Shutting down: Master
+Dec 07 09:48:12 ubuntu-server systemd[1]: biblioteca.service: Deactivated successfully.
+Dec 07 09:48:12 ubuntu-server systemd[1]: Stopped biblioteca.service - Entre lineas - Biblioteca de Pedro Pozo.
+{"ok":true}

@@ -1,0 +1,24 @@
+HTTP sin permiso de acceso a datos: 500
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]: [2026-12-07 09:48:15,812] ERROR in app: Exception on /api/health [GET]
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]: Traceback (most recent call last):
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]:   File "/opt/biblioteca/venv/lib/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]:     response = self.full_dispatch_request()
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]:   File "/opt/biblioteca/venv/lib/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]:     rv = self.handle_user_exception(e)
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]:   File "/opt/biblioteca/venv/lib/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]:     rv = self.dispatch_request()
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]:          ^^^^^^^^^^^^^^^^^^^^^^^
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]:   File "/opt/biblioteca/venv/lib/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]:     return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]:   File "/opt/biblioteca/app.py", line 138, in health
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]:     get_db().execute("SELECT 1").fetchone()
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]:     ^^^^^^^^
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]:   File "/opt/biblioteca/app.py", line 44, in get_db
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]:     g.db = sqlite3.connect(app.config["DATABASE"], timeout=15)
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]: sqlite3.OperationalError: unable to open database file
+Dec 07 09:48:15 ubuntu-server gunicorn[5710]: 127.0.0.1 - - [07/Dec/2026:09:48:15 -0500] "GET /api/health HTTP/1.0" 500 265 "-" "curl/8.5.0"
+{"ok":true}

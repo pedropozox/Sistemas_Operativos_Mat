@@ -1,0 +1,5 @@
+Configuracion restaurada; no se recargo la configuracion incorrecta.
+2026/12/07 09:48:16 [emerg] 5837#5837: unknown directive "directiva_inexistente_biblioteca" in /etc/nginx/sites-enabled/biblioteca:29
+nginx: configuration file /etc/nginx/nginx.conf test failed
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
