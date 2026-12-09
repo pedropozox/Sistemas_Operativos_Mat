@@ -1,0 +1,8 @@
+services:
+  pokedex:
+    build:
+      context: .
+      args:
+        POKE_API_URL: ${POKE_API_URL:-https://pokeapi.co/api/v2}
+    ports:
+      - "8081:80"

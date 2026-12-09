@@ -1,0 +1,61 @@
+<main class="workbench">
+  <div class="bench-heading"><span>PETA / POKÉDEX</span><span>EDICIÓN ROJA · MODELO 01</span></div>
+  <div class="pokedex">
+    <section class="dex-leaf primary-leaf" aria-label="Pantalla de la Pokédex">
+      <header class="device-header">
+        <div class="sensor-cluster" aria-hidden="true"><span class="sensor-lens"></span><i></i><i></i><i></i></div>
+        <div class="device-brand"><h1>POKÉDEX</h1><small>ENCICLOPEDIA DE BOLSILLO</small></div>
+      </header>
+      <div class="primary-interior">
+        <div class="screen-frame">
+          <div class="screen-leds"><i></i><i></i></div>
+          <div class="main-monitor">
+            <div class="monitor-top"><span>● {{ loading() ? 'CONECTANDO' : error() ? 'SIN SEÑAL' : 'EXPLORACIÓN' }}</span>
+              <span>{{ selected() ? number(selected()!.id) : '---' }}</span></div>
+            @if (selected(); as item) {
+              <div class="featured">
+                <img [src]="item.image" [alt]="item.name" (error)="imageError($event)">
+                <div class="featured-caption"><small>POKÉMON SELECCIONADO</small><h2>{{ item.name }}</h2>
+                  <p>{{ item.types.join(' / ') }}</p></div>
+              </div>
+            } @else { <p class="waiting">{{ loading() ? 'Buscando señal…' : 'Sin registro' }}</p> }
+          </div>
+          <div class="bezel-controls">● <small>POKÉMON DATA SYSTEM</small><span>☰</span></div>
+        </div>
+        <div class="physical-controls">
+          <button class="action-button" (click)="selectedIndex.set(0)" aria-label="Volver al primero">A</button>
+          <div class="mini-lcd"><small>REGISTROS CARGADOS</small><strong>{{ pokemon().length.toString().padStart(3, '0') }}</strong></div>
+          <div class="dpad" aria-label="Recorrer Pokémon">
+            <button class="up" (click)="move(-5)" aria-label="Retroceder cinco">▲</button>
+            <button class="left" (click)="move(-1)" aria-label="Anterior">◀</button>
+            <span></span><button class="right" (click)="move(1)" aria-label="Siguiente">▶</button>
+            <button class="down" (click)="move(5)" aria-label="Avanzar cinco">▼</button>
+          </div>
+        </div>
+        <p class="inscription">SELECCIONA UN POKÉMON CON LA CRUCETA O LAS TARJETAS</p>
+      </div>
+    </section>
+    <div class="device-hinge" aria-hidden="true"></div>
+    <section class="dex-leaf secondary-leaf">
+      <div class="module-label">02 / BASE DE DATOS <span>▂▄▆█</span></div>
+      <div class="catalog-monitor">
+        <header class="catalog-heading"><h2>Explorar Pokémon</h2><span>{{ pokemon().length }} / 10</span></header>
+        @if (loading()) { <p role="status">Cargando los 10 Pokémon…</p> }
+        @if (error()) { <div role="alert"><p>{{ error() }}</p><button class="retry" (click)="load()">Reintentar</button></div> }
+        <div class="pokemon-grid">
+          @for (item of pokemon(); track item.id; let index = $index) {
+            <article class="pokemon-card" [class.selected]="selected()?.id === item.id">
+              <button class="card-select" (click)="selectedIndex.set(index)" [attr.aria-pressed]="selected()?.id === item.id">
+                <img [src]="item.image" [alt]="item.name" (error)="imageError($event)">
+                <span class="card-name"><small>{{ number(item.id) }}</small><strong>{{ item.name }}</strong></span>
+              </button>
+              <p>{{ item.description }}</p>
+            </article>
+          }
+        </div>
+      </div>
+      <div class="device-readout">ARCHIVO NACIONAL <strong>10 POKÉMON</strong></div>
+    </section>
+  </div>
+  <footer>TODO UN MUNDO EN TUS MANOS. <a href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer">Datos de PokéAPI ↗</a></footer>
+</main>

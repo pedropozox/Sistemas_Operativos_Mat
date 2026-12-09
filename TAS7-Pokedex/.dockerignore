@@ -1,0 +1,9 @@
+node_modules
+.git
+.angular
+dist
+out-tsc
+.env
+.env.*
+coverage
+npm-debug.log
