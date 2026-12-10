@@ -6,7 +6,7 @@
 
 **Fecha:** 10 de diciembre de 2026
 
-**Estado de esta entrega:** enviada en el [pull request #5: juego](https://github.com/pedropozox/Sistemas_Operativos_Mat/pull/5), abierto como borrador para revisión. Incluye seis capturas de la prueba desde una PC y un celular en la misma Wi-Fi.
+**Estado de esta entrega:** enviada en el [pull request #5: juego](https://github.com/pedropozox/Sistemas_Operativos_Mat/pull/5), listo para revisión. Incluye seis capturas de la prueba desde una PC y un celular en la misma Wi-Fi.
 
 ## 1. Qué hice
 
@@ -317,4 +317,4 @@ Con la prueba del celular vi el mismo resultado en pantallas de tamaños distint
 
 Esta carpeta contiene el HTML, CSS, JavaScript, Python, scripts de despliegue, pruebas, capturas y documentación Markdown. Las imágenes usan rutas relativas para verse dentro del repositorio.
 
-Las seis capturas de la PC y el celular ya están incorporadas. La entrega está en el [pull request #5: juego](https://github.com/pedropozox/Sistemas_Operativos_Mat/pull/5), desde la rama `codex/juego-conecta4-ubuntu` hacia `main`. Se abrió como borrador para revisión; todavía no se ha integrado. Incluye el informe en `README.md` y la página en `index.html`. La base de datos, las credenciales de los jugadores y los archivos privados de acceso a la VM no se incluyen.
+Las seis capturas de la PC y el celular ya están incorporadas. La entrega está en el [pull request #5: juego](https://github.com/pedropozox/Sistemas_Operativos_Mat/pull/5), desde la rama `codex/juego-conecta4-ubuntu` hacia `main`. Está listo para revisión y pendiente de integración. Incluye el informe en `README.md` y la página en `index.html`. La base de datos, las credenciales de los jugadores y los archivos privados de acceso a la VM no se incluyen.
