@@ -4,4 +4,4 @@
 
 ## Prácticas
 
-- [Cuatro: Conecta 4, quiz y despliegue en Ubuntu — Pedro Pozo y Jessica Ortiz](juego-conecta4/README.md)
+- [Cuatro: Conecta 4, quiz y despliegue en Ubuntu — Pedro Pozo](juego-conecta4/README.md)

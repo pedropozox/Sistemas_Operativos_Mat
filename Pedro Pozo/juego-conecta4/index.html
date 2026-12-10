@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Conecta 4 entre dos computadoras y descubre cómo publicamos el juego en Ubuntu Server. Pedro Pozo y Jessica Ortiz.">
+  <meta name="description" content="Conecta 4 entre dos computadoras y descubre cómo publiqué el juego en Ubuntu Server. Pedro Pozo.">
   <title>Cuatro — Jugamos en la misma red</title>
   <link rel="icon" href="static/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="static/style.css">
@@ -40,7 +40,7 @@
         <button class="button secondary" id="leave" type="button">Salir / otra partida</button>
       </div>
       <p id="message" class="message" role="status" aria-live="polite"></p>
-      <div class="authors"><div class="avatars" aria-hidden="true"><span>PP</span><span>JO</span></div><p>Hecho por <strong>Pedro Pozo y Jessica Ortiz</strong><br><span>Del código a nuestro servidor Ubuntu.</span></p></div>
+      <div class="authors"><div class="avatars" aria-hidden="true"><span>PP</span></div><p>Hecho por <strong>Pedro Pozo</strong><br><span>Del código a mi servidor Ubuntu.</span></p></div>
     </div>
     <div class="game-side">
       <div class="game-top"><span class="pill">CONECTA 4</span><span class="game-meta">7 columnas · 6 filas</span></div>
@@ -56,13 +56,13 @@
   <div class="ticker" aria-label="Tecnologías utilizadas"><div class="wrap"><span>HTML + CSS + JS</span><b>✳</b><span>FLASK</span><b>✳</b><span>SQLITE</span><b>✳</b><span>NGINX</span><b>✳</b><span>UBUNTU SERVER</span><b>✳</b><span>UNA MISMA RED</span></div></div>
 
   <section class="section wrap" id="despliegue">
-    <div class="section-heading"><div><p class="eyebrow">LO QUE HAY DETRÁS DEL TABLERO</p><h2>Jugar es la parte fácil.<br><span>Así lo pusimos en línea.</span></h2></div><p>La página vive en nuestra máquina virtual. Cada ficha viaja al servidor, se valida y se guarda. El otro navegador consulta el tablero actualizado.</p></div>
+    <div class="section-heading"><div><p class="eyebrow">LO QUE HAY DETRÁS DEL TABLERO</p><h2>Jugar es la parte fácil.<br><span>Así lo puse en línea.</span></h2></div><p>La página vive en mi máquina virtual. Cada ficha viaja al servidor, se valida y se guarda. El otro navegador consulta el tablero actualizado.</p></div>
     <div class="architecture" aria-label="Recorrido de una jugada"><div><span>01 / CLIENTES</span><strong>Tu PC + la de tu compa</strong><small>Abren la misma dirección y sala</small></div><b aria-hidden="true">→</b><div><span>02 / ENTRADA</span><strong>nginx · puerto 80</strong><small>Recibe las peticiones en /juego/</small></div><b aria-hidden="true">→</b><div><span>03 / REGLAS</span><strong>Gunicorn + Flask</strong><small>Revisa de quién es el turno</small></div><b aria-hidden="true">→</b><div><span>04 / MEMORIA</span><strong>SQLite</strong><small>Conserva salas, jugadores y fichas</small></div></div>
     <div class="steps">
-      <article class="step"><span class="step-num">01</span><h3>Preparamos Ubuntu</h3><p>Usamos la VM con adaptador puente para obtener una IP de la red. Instalamos Python, nginx y las herramientas necesarias.</p><code>sudo apt install python3-venv nginx sqlite3 ufw</code></article>
-      <article class="step"><span class="step-num">02</span><h3>Separamos código y datos</h3><p>La cuenta <strong>conecta4</strong> ejecuta el servicio. El programa está en <code>/opt/conecta4</code> y los datos, en <code>/var/lib/conecta4</code>.</p><code>sudo chmod 700 /var/lib/conecta4</code></article>
-      <article class="step"><span class="step-num">03</span><h3>Lo dejamos como servicio</h3><p>Gunicorn escucha dentro de la VM, en el puerto 8001. systemd arranca el juego junto con Ubuntu y reinicia el proceso si falla.</p><code>sudo systemctl enable --now conecta4</code></article>
-      <article class="step"><span class="step-num">04</span><h3>Abrimos la puerta correcta</h3><p>nginx publica <code>/juego/</code> en el puerto 80. UFW permite SSH y HTTP. La biblioteca anterior conserva su dirección.</p><code>sudo nginx -t &amp;&amp; sudo systemctl reload nginx</code></article>
+      <article class="step"><span class="step-num">01</span><h3>Preparé Ubuntu</h3><p>Usé la VM con adaptador puente para obtener una IP de la red. Preparé Python, nginx y las herramientas necesarias.</p><code>sudo apt install python3-venv nginx sqlite3 ufw</code></article>
+      <article class="step"><span class="step-num">02</span><h3>Separé código y datos</h3><p>La cuenta <strong>conecta4</strong> ejecuta el servicio. El programa está en <code>/opt/conecta4</code> y los datos, en <code>/var/lib/conecta4</code>.</p><code>sudo chmod 700 /var/lib/conecta4</code></article>
+      <article class="step"><span class="step-num">03</span><h3>Lo dejé como servicio</h3><p>Gunicorn escucha dentro de la VM, en el puerto 8001. systemd arranca el juego junto con Ubuntu y reinicia el proceso si falla.</p><code>sudo systemctl enable --now conecta4</code></article>
+      <article class="step"><span class="step-num">04</span><h3>Abrí la puerta correcta</h3><p>nginx publica <code>/juego/</code> en el puerto 80. UFW permite SSH y HTTP. La biblioteca anterior conserva su dirección.</p><code>sudo nginx -t &amp;&amp; sudo systemctl reload nginx</code></article>
     </div>
     <details class="technical"><summary>Ver comandos de comprobación y respaldo <span>+</span></summary><div class="technical-grid"><div><h3>¿Sigue funcionando?</h3><pre><code>systemctl is-active conecta4 nginx
 curl http://127.0.0.1/juego/api/health
@@ -74,7 +74,7 @@ journalctl -u conecta4 -n 20 --no-pager</code></pre></div><div><h3>¿Y las parti
 
   <section class="section wrap quiz-section" id="quiz"><div class="quiz-intro"><p class="eyebrow">UN RETO EXTRA</p><h2>¿Quién mantiene<br><span>vivo el juego?</span></h2><p>Seis preguntas cortas sobre lo que acabamos de montar. Si te equivocas, aquí mismo vemos por qué.</p><span class="quiz-sticker" aria-hidden="true">APRENDER<br>JUGANDO ✳</span></div><div class="quiz-card"><div class="card-heading"><span id="quiz-progress" class="eyebrow">PREGUNTA 01 / 06</span><span id="quiz-score" class="tag">0 ACIERTOS</span></div><progress id="quiz-bar" max="6" value="0" aria-label="Progreso del quiz"></progress><h3 id="quiz-question"></h3><div id="quiz-options"></div><p id="quiz-feedback" role="status" aria-live="polite"></p><button id="quiz-next" class="button primary" type="button" hidden>Siguiente pregunta →</button><p class="quiz-note">Este quiz es individual y se reinicia al recargar. Las partidas de Conecta 4 sí se guardan en el servidor.</p></div></section>
 </main>
-<footer class="wrap footer"><a class="logo" href="#">cuatro<span class="logo-period">.</span></a><p>Pedro Pozo &amp; Jessica Ortiz<br><span>Sistemas Operativos · Diciembre de 2026</span></p><a href="#despliegue">Del navegador al servidor ↑</a></footer>
+<footer class="wrap footer"><a class="logo" href="#">cuatro<span class="logo-period">.</span></a><p>Pedro Pozo<br><span>Sistemas Operativos · Diciembre de 2026</span></p><a href="#despliegue">Del navegador al servidor ↑</a></footer>
 <noscript><p class="noscript">Activa JavaScript para jugar. La explicación del despliegue se puede leer sin JavaScript.</p></noscript>
 </body>
 </html>

@@ -1,5 +1,5 @@
 [Unit]
-Description=Cuatro - juego de Pedro Pozo y Jessica Ortiz
+Description=Cuatro - juego de Pedro Pozo
 After=network.target
 
 [Service]

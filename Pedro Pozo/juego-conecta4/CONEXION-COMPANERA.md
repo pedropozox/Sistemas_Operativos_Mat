@@ -1,6 +1,6 @@
 # Cómo conectarte al juego desde tu computadora o celular
 
-**Práctica de Pedro Pozo y Jessica Ortiz — Conecta 4 y quiz de Ubuntu.**
+**Práctica de Pedro Pozo — Conecta 4 y quiz de Ubuntu.**
 
 Dirección comprobada el **10 de diciembre de 2026**:
 
@@ -16,7 +16,7 @@ Dirección comprobada el **10 de diciembre de 2026**:
 
 1. Conéctate a la **misma red Wi-Fi** que Pedro.
 2. Abre Chrome, Edge o Firefox y escribe **`http://192.168.20.225/juego/`** en la barra de direcciones.
-3. Escribe tu nombre en «Tu nombre»; por ejemplo, **Jessica Ortiz**.
+3. Escribe tu nombre en «Tu nombre».
 4. Coloca el código que te pasó Pedro en «CÓDIGO» y pulsa **Entrar**. No pulses «Crear una sala», porque eso abriría otra partida.
 5. Pedro pone la primera ficha. Cuando la página indique tu turno, pulsa la flecha de una columna.
 6. Comprueben que los dos ven las mismas fichas. El cambio suele aparecer en uno o dos segundos.
@@ -26,7 +26,7 @@ No tienes que instalar el juego, Python, Ubuntu ni ningún programa adicional. E
 
 ## Evidencia incorporada al informe
 
-Ya incorporamos cinco capturas del celular y una de la PC. La prueba se hizo en la **misma Wi-Fi**, con los nombres **Pedro** y **Jose**. Las dos pantallas muestran el mismo tablero final: Jose ganó con cuatro fichas amarillas horizontales, después de ocho jugadas. En la PC se ve la sala **`C9UH9S`**. Puedes revisar las imágenes y sus explicaciones en la [sección 9 del informe](README.md#9-prueba-real-desde-una-pc-y-un-celular).
+El informe incluye cinco capturas del celular y una de la PC. La prueba se hizo en la **misma Wi-Fi**, con los nombres **Pedro** y **Jose**. Las dos pantallas muestran el mismo tablero final: Jose ganó con cuatro fichas amarillas horizontales, después de ocho jugadas. En la PC se ve la sala **`C9UH9S`**. Puedes revisar las imágenes y sus explicaciones en la [sección 9 del informe](README.md#9-prueba-real-desde-una-pc-y-un-celular).
 
 Para documentar otra partida, toma una captura desde el dispositivo que se conecta. Procura que se vean:
 

@@ -1,6 +1,6 @@
-# Cuatro: un juego en nuestro servidor Ubuntu
+# Cuatro: un juego en mi servidor Ubuntu
 
-**Integrantes:** Pedro Pozo y Jessica Ortiz
+**Autor:** Pedro Pozo
 
 **Asignatura:** Sistemas Operativos
 
@@ -8,11 +8,11 @@
 
 **Estado de esta entrega:** versión de revisión en la rama `codex/juego-conecta4-ubuntu`, con seis capturas de la prueba desde una PC y un celular en la misma Wi-Fi. El pull request de este juego queda pendiente de aprobación.
 
-## 1. Qué hicimos
+## 1. Qué hice
 
-Esta vez quisimos que el servidor sirviera para algo que pudiéramos probar entre los dos. Elegimos **Conecta 4**: uno crea una sala, comparte el código y el otro entra desde su computadora. Cada persona pone una ficha por turno y gana quien consiga cuatro seguidas en horizontal, vertical o diagonal.
+Esta vez quise que el servidor sirviera para algo que pudiera probar con otro jugador. Elegí **Conecta 4**: uno crea una sala, comparte el código y el otro entra desde su computadora. Cada persona pone una ficha por turno y gana quien consiga cuatro seguidas en horizontal, vertical o diagonal.
 
-El profesor pidió un HTML explicativo del despliegue, con juegos e información. Por eso la página reúne tres partes: el tablero, una explicación de cómo llega una jugada hasta Ubuntu y un quiz de seis preguntas. Nos apoyamos en IA para generar el HTML, el código y la documentación, y comprobamos su funcionamiento con pruebas de la aplicación y del servidor.
+El profesor pidió un HTML explicativo del despliegue, con juegos e información. Por eso la página reúne tres partes: el tablero, una explicación de cómo llega una jugada hasta Ubuntu y un quiz de seis preguntas. Me apoyé en IA para generar el HTML, el código y la documentación, y comprobé su funcionamiento con pruebas de la aplicación y del servidor.
 
 La página está en **[http://192.168.20.225/juego/](http://192.168.20.225/juego/)**. Esa es la dirección comprobada el 10 de diciembre después de cambiar de Wi-Fi. La VM usa DHCP; si cambiamos de red, hay que revisar la IP otra vez.
 
@@ -29,13 +29,15 @@ La pantalla permite crear una sala o entrar con un código de seis caracteres. E
 
 El tablero inicial es una **vista de muestra**, identificada como tal. Al crear una sala aparece el tablero vacío de la partida real. Una sala admite dos jugadores; las columnas se habilitan solamente cuando corresponde jugar. El servidor vuelve a validar la jugada, aunque alguien intente saltarse los controles de la página.
 
-La página completa se puede consultar en [esta captura](evidencias/02-pagina-completa.jpg). Revisamos la distribución a 1366 píxeles de ancho y en la [vista estrecha del navegador](evidencias/01-juego-ubuntu.jpg), sin desbordamiento horizontal.
+La página completa se puede consultar en [esta captura](evidencias/02-pagina-completa.jpg). Revisé la distribución a 1366 píxeles de ancho y en la [vista estrecha del navegador](evidencias/01-juego-ubuntu.jpg), sin desbordamiento horizontal.
+
+Algunas capturas y registros conservan el crédito anterior a esta corrección. Los mantengo como evidencia original; el único autor del trabajo es **Pedro Pozo**.
 
 ![Explicación visual del despliegue incluida en el mismo HTML](evidencias/09-guia-html.png)
 
 ### El quiz
 
-Las seis preguntas tratan sobre `localhost`, nginx, systemd, SQLite, permisos y pruebas de conexión. Cada respuesta muestra una explicación. Para probarlo elegimos a propósito una respuesta incorrecta y cinco correctas: el resultado fue **5 de 6**.
+Las seis preguntas tratan sobre `localhost`, nginx, systemd, SQLite, permisos y pruebas de conexión. Cada respuesta muestra una explicación. Para probarlo elegí a propósito una respuesta incorrecta y cinco correctas: el resultado fue **5 de 6**.
 
 ![Resultado de la prueba del quiz](evidencias/03-quiz-resultado.jpg)
 
@@ -44,17 +46,17 @@ El quiz es individual y su puntaje se reinicia al recargar. Las partidas de Cone
 ## 3. Qué pasa cuando ponemos una ficha
 
 ```text
-PC de Pedro ─┐
-             ├─ HTTP, puerto 80 ─ nginx /juego/ ─ Gunicorn 127.0.0.1:8001
-PC de Jessica┘                                          │
-                                                       Flask
-                                                         │
-                                             /var/lib/conecta4/conecta4.db
+PC de Pedro ───┐
+               ├─ HTTP, puerto 80 ─ nginx /juego/ ─ Gunicorn 127.0.0.1:8001
+Otro navegador┘                                          │
+                                                         Flask
+                                                           │
+                                               /var/lib/conecta4/conecta4.db
 ```
 
 El navegador envía la columna elegida. Flask comprueba la credencial del jugador, el turno, la versión del tablero y si queda espacio. Después guarda el movimiento en SQLite. El otro navegador consulta la sala aproximadamente cada **1,4 segundos** y muestra el cambio. Es una actualización por consultas periódicas, no por WebSockets.
 
-Usamos tres tablas relacionadas:
+Usé tres tablas relacionadas:
 
 | Tabla | Para qué sirve |
 |---|---|
@@ -97,20 +99,20 @@ juego-conecta4/
 
 El HTML no necesita recursos de terceros ni conexión a una CDN. Si se abre directamente como archivo, se puede leer la explicación y usar el quiz. Para compartir una partida hay que abrir la dirección del servidor, porque Conecta 4 necesita la API.
 
-## 5. Cómo lo desplegamos
+## 5. Cómo lo desplegué
 
-### Primero revisamos la VM y su red
+### Primero revisé la VM y su red
 
-Usamos **Ubuntu Server Semana 7**, que ya tenía nginx y la biblioteca de la práctica anterior. Su adaptador está en modo puente sobre la tarjeta Wi-Fi del equipo anfitrión.
+Usé **Ubuntu Server Semana 7**, que ya tenía nginx y la biblioteca de la práctica anterior. Su adaptador está en modo puente sobre la tarjeta Wi-Fi del equipo anfitrión.
 
-La VM estaba guardada. La iniciamos y renovamos el enlace virtual para que recibiera una dirección de la red. En el despliegue inicial obtuvimos `10.10.9.95/20`. El computador anfitrión tenía `10.10.7.201`; ambas direcciones estaban dentro de esa subred `/20`. Esa es la dirección que aparece en las primeras capturas.
+La VM estaba guardada. La inicié y renové el enlace virtual para que recibiera una dirección de la red. En el despliegue inicial obtuve `10.10.9.95/20`. El computador anfitrión tenía `10.10.7.201`; ambas direcciones estaban dentro de esa subred `/20`. Esa es la dirección que aparece en las primeras capturas.
 
 ```bash
 hostname -I
 ip -4 -brief address
 ```
 
-Después cambiamos de Wi-Fi y renovamos de nuevo el enlace virtual. Ubuntu recibió `192.168.20.225/23` y el computador anfitrión tenía `192.168.21.64/23`. Comprobamos que `conecta4` y `nginx` seguían activos y que `/juego/api/health` respondía desde Windows con `{"ok":true,"service":"conecta4"}`. Actualizamos el enlace de esta guía y probamos el juego desde una PC y un celular conectados a esa misma Wi-Fi. Las capturas de esta prueba están en la sección 9.
+Después cambié de Wi-Fi y renové de nuevo el enlace virtual. Ubuntu recibió `192.168.20.225/23` y el computador anfitrión tenía `192.168.21.64/23`. Comprobé que `conecta4` y `nginx` seguían activos y que `/juego/api/health` respondía desde Windows con `{"ok":true,"service":"conecta4"}`. Actualicé el enlace de esta guía e hice la prueba del juego con otro jugador, desde una PC y un celular conectados a esa misma Wi-Fi. Las capturas de esta prueba están en la sección 9.
 
 ### Dependencias, usuario y directorios
 
@@ -121,7 +123,7 @@ sudo apt update
 sudo apt install -y python3 python3-venv nginx sqlite3 ufw curl unzip cron
 ```
 
-Creamos el usuario técnico `conecta4`, con la shell `nologin`, y estas carpetas:
+Creé el usuario técnico `conecta4`, con la shell `nologin`, y estas carpetas:
 
 | Ruta | Contenido y permisos |
 |---|---|
@@ -134,7 +136,7 @@ Creamos el usuario técnico `conecta4`, con la shell `nologin`, y estas carpetas
 
 ### Transferencia e instalación
 
-Transferimos por SSH/SFTP un ZIP con el código del juego. Dejamos fuera las bases de datos, los entornos virtuales y las credenciales privadas. Lo descomprimimos en `/home/usuario/conecta4` y ejecutamos:
+Transferí por SSH/SFTP un ZIP con el código del juego. Dejé fuera las bases de datos, los entornos virtuales y las credenciales privadas. Lo descomprimí en `/home/usuario/conecta4` y ejecuté:
 
 ```bash
 cd /home/usuario/conecta4
@@ -143,7 +145,7 @@ sudo bash deploy/instalar.sh
 
 El [script de instalación](deploy/instalar.sh) crea el usuario y los directorios, copia el código, prepara un entorno virtual independiente e instala las dependencias de [requirements.txt](requirements.txt). El [registro de la instalación](evidencias/despliegue.txt) contiene la salida real.
 
-En nuestra VM el sitio nginx existente se llama `biblioteca`. Para repetir la instalación en una VM con otro sitio hay que indicar el archivo activo, que debe tener un solo bloque `server`:
+En mi VM el sitio nginx existente se llama `biblioteca`. Para repetir la instalación en una VM con otro sitio hay que indicar el archivo activo, que debe tener un solo bloque `server`:
 
 ```bash
 sudo env NGINX_SITE=/etc/nginx/sites-available/NOMBRE-DEL-SITIO bash deploy/instalar.sh
@@ -151,7 +153,7 @@ sudo env NGINX_SITE=/etc/nginx/sites-available/NOMBRE-DEL-SITIO bash deploy/inst
 
 ### El servicio
 
-Configuramos [conecta4.service](deploy/conecta4.service) con estas opciones principales:
+Configuré [conecta4.service](deploy/conecta4.service) con estas opciones principales:
 
 ```ini
 User=conecta4
@@ -165,7 +167,7 @@ ProtectSystem=strict
 ReadWritePaths=/var/lib/conecta4
 ```
 
-Lo habilitamos para que arranque con Ubuntu. Gunicorn escucha en `127.0.0.1:8001`; las otras computadoras entran por nginx, no directamente por ese puerto.
+Lo habilité para que arranque con Ubuntu. Gunicorn escucha en `127.0.0.1:8001`; las otras computadoras entran por nginx, no directamente por ese puerto.
 
 ```bash
 sudo systemctl daemon-reload
@@ -177,7 +179,7 @@ systemctl status conecta4 --no-pager
 
 ### nginx y firewall
 
-Añadimos [este fragmento](deploy/nginx-location.conf) al sitio existente:
+Añadí [este fragmento](deploy/nginx-location.conf) al sitio existente:
 
 ```nginx
 location = /juego {
@@ -195,7 +197,7 @@ location ^~ /juego/ {
 
 La barra final de `proxy_pass` permite quitar `/juego/` antes de enviar la petición a Flask. Así, `/juego/api/health` llega a la ruta `/api/health` de la aplicación. El HTML utiliza rutas relativas para sus estilos, su JavaScript y la API.
 
-Conservamos una copia del archivo nginx anterior y validamos la sintaxis antes de recargar. La biblioteca siguió respondiendo en `/` y el juego quedó en `/juego/`.
+Conservé una copia del archivo nginx anterior y validé la sintaxis antes de recargar. La biblioteca siguió respondiendo en `/` y el juego quedó en `/juego/`.
 
 ```bash
 sudo nginx -t
@@ -209,7 +211,7 @@ sudo ufw status verbose
 
 ## 6. Copias de seguridad
 
-El script [conecta4-backup](deploy/conecta4-backup) usa `.backup` de SQLite y comprueba `PRAGMA integrity_check` en el archivo generado. Lo ejecutamos manualmente y creó una copia correctamente:
+El script [conecta4-backup](deploy/conecta4-backup) usa `.backup` de SQLite y comprueba `PRAGMA integrity_check` en el archivo generado. Lo ejecuté manualmente y creó una copia correctamente:
 
 ```bash
 sudo -u conecta4 /usr/local/bin/conecta4-backup
@@ -218,9 +220,9 @@ sudo ls -lh /var/backups/conecta4
 
 ![Respaldo creado y tarea programada](evidencias/06-respaldos.png)
 
-La tarea de cron quedó a las **02:35**, hora del servidor `America/Guayaquil`. El script elimina archivos cuyo tiempo de modificación cumple `-mtime +7`. Verificamos la ejecución manual y la programación; todavía no usamos una ejecución nocturna como evidencia.
+La tarea de cron quedó a las **02:35**, hora del servidor `America/Guayaquil`. El script elimina archivos cuyo tiempo de modificación cumple `-mtime +7`. Verifiqué la ejecución manual y la programación; todavía no usé una ejecución nocturna como evidencia.
 
-## 7. Qué comprobamos
+## 7. Qué comprobé
 
 | Prueba | Resultado observado |
 |---|---|
@@ -247,29 +249,29 @@ python -m unittest discover -s tests -v
 
 ### Persistencia después de reiniciar el servicio
 
-Guardamos el estado de la sala, ejecutamos `sudo systemctl restart conecta4` y volvimos a consultarla. El tablero, los jugadores y la versión fueron idénticos. El PID del proceso sí cambió.
+Guardé el estado de la sala, ejecuté `sudo systemctl restart conecta4` y volví a consultarla. El tablero, los jugadores y la versión fueron idénticos. El PID del proceso sí cambió.
 
 ![Partida conservada después de reiniciar el servicio](evidencias/07-persistencia.png)
 
-Esta prueba reinició **el servicio del juego**, no la VM completa. El detalle está en [persistencia.txt](evidencias/persistencia.txt). La partida usada para esta comprobación se hizo con el navegador de Pedro y un cliente HTTP de prueba desde el equipo anfitrión; no la presentamos como una conexión desde la computadora de Jessica.
+Esta prueba reinició **el servicio del juego**, no la VM completa. El detalle está en [persistencia.txt](evidencias/persistencia.txt). La partida usada para esta comprobación se hizo con mi navegador y un cliente HTTP de prueba desde el equipo anfitrión. La prueba desde otro dispositivo se documenta por separado en la sección 9.
 
-## 8. Lo que tuvimos que corregir
+## 8. Lo que tuve que corregir
 
-Al probar en Windows encontramos que algunas conexiones de SQLite quedaban abiertas. Esto impedía cerrar y retirar la base temporal de las pruebas. Corregimos la apertura de la conexión para que siempre se cierre al terminar, incluso si ocurre una excepción. Después, las 15 pruebas pasaron tanto en Windows como en Ubuntu.
+Al probar en Windows encontré que algunas conexiones de SQLite quedaban abiertas. Esto impedía cerrar y retirar la base temporal de las pruebas. Corregí la apertura de la conexión para que siempre se cierre al terminar, incluso si ocurre una excepción. Después, las 15 pruebas pasaron tanto en Windows como en Ubuntu.
 
-También cuidamos la ruta del juego. Ya había una aplicación en el puerto 80, así que añadimos `/juego/` al sitio existente y usamos otro puerto interno para Gunicorn. Así pudimos comprobar las dos aplicaciones en la misma VM.
+También cuidé la ruta del juego. Ya había una aplicación en el puerto 80, así que añadí `/juego/` al sitio existente y usé otro puerto interno para Gunicorn. Así pude comprobar las dos aplicaciones en la misma VM.
 
 ## 9. Prueba real desde una PC y un celular
 
-Para esta prueba usamos una computadora y un celular conectados a la **misma red Wi-Fi**. Abrimos `http://192.168.20.225/juego/` desde el navegador del teléfono y pudimos entrar a la página sin instalar la aplicación. Pedro aportó las siguientes seis capturas para documentar el resultado.
+Para esta prueba se usaron una computadora y un celular conectados a la **misma red Wi-Fi**. Desde el navegador del teléfono se abrió `http://192.168.20.225/juego/` y fue posible entrar a la página sin instalar la aplicación. Añadí las siguientes seis capturas para documentar el resultado.
 
-Los autores del trabajo somos **Pedro Pozo y Jessica Ortiz**. En esta partida se usaron los nombres **Pedro** y **Jose**, que son los que aparecen en las fotos. Conservamos esos nombres al describir la prueba.
+El autor de este trabajo soy **Pedro Pozo**. En la partida de prueba se usaron los nombres **Pedro** y **Jose**, que son los que aparecen en las fotos. Jose participó como segundo jugador para comprobar la conexión.
 
 ### Acceso al servidor desde el celular
 
 ![Página abierta en el celular con la IP 192.168.20.225 y el indicador Servidor conectado](evidencias/10-celular-conectado.png)
 
-En la primera captura se ve la dirección del servidor en la barra del navegador y el aviso **«Servidor conectado»**. Esto nos permitió comprobar el acceso desde un dispositivo distinto al que aloja la VM.
+En la primera captura se ve la dirección del servidor en la barra del navegador y el aviso **«Servidor conectado»**. Esto me permitió comprobar el acceso desde un dispositivo distinto al que aloja la VM.
 
 ### Vista inicial del tablero
 
@@ -281,7 +283,7 @@ Esta imagen corresponde al tablero de muestra que aparece antes de entrar a una 
 
 ![Guía HTML del despliegue vista desde el celular](evidencias/12-celular-despliegue.png)
 
-También pudimos leer la explicación del recorrido de una jugada: navegador, nginx, Gunicorn con Flask y SQLite. En el celular los bloques se organizan uno debajo de otro.
+En el teléfono también se pudo leer la explicación del recorrido de una jugada: navegador, nginx, Gunicorn con Flask y SQLite. En el celular los bloques se organizan uno debajo de otro.
 
 ### Quiz de Ubuntu
 
@@ -299,17 +301,17 @@ Jugamos con los nombres **Pedro** y **Jose**. La partida terminó en **ocho juga
 
 ![Partida terminada en la PC con la dirección del servidor, sala C9UH9S y el mismo tablero que en el celular](evidencias/15-pc-partida-terminada.png)
 
-En la computadora se ve la dirección `192.168.20.225/juego/`, el código de sala **`C9UH9S`** y el asiento **«JUGADOR 1»**. Al comparar las dos últimas capturas, coinciden los nombres, las posiciones de las fichas y el resultado. Así dejamos evidencia de que ambos dispositivos mostraron el mismo estado final de la partida.
+En la computadora se ve la dirección `192.168.20.225/juego/`, el código de sala **`C9UH9S`** y el asiento **«JUGADOR 1»**. Al comparar las dos últimas capturas, coinciden los nombres, las posiciones de las fichas y el resultado. Así dejé evidencia de que ambos dispositivos mostraron el mismo estado final de la partida.
 
-La prueba fue desde **otro dispositivo en la misma red local**. No probamos acceso desde otra Wi-Fi ni con datos móviles. Los pasos para repetirla están en [CONEXION-COMPANERA.md](CONEXION-COMPANERA.md).
+La prueba fue desde **otro dispositivo en la misma red local**. No probé acceso desde otra Wi-Fi ni con datos móviles. Los pasos para repetirla están en [CONEXION-COMPANERA.md](CONEXION-COMPANERA.md).
 
-## 10. Qué aprendimos
+## 10. Qué aprendí
 
 Lo más interesante fue ver que el HTML por sí solo no alcanza para compartir una partida. Los dos navegadores necesitan ponerse de acuerdo a través del servidor: quién juega, dónde cae la ficha y cuándo termina el juego.
 
-También entendimos mejor la diferencia entre abrir un puerto y comprobar la aplicación. Que el puerto 80 responda es un primer paso; la prueba completa consiste en entrar a la misma sala y ver las jugadas desde los dos equipos. El quiz nos sirve para repasar estas ideas sin salir de la página.
+También entendí mejor la diferencia entre abrir un puerto y comprobar la aplicación. Que el puerto 80 responda es un primer paso; la prueba completa consiste en entrar a la misma sala y ver las jugadas desde los dos equipos. El quiz me sirve para repasar estas ideas sin salir de la página.
 
-Con la prueba del celular vimos el mismo resultado en pantallas de tamaños distintos. También aclaramos algo al escribir el informe: conectarse desde otro dispositivo no significa conectarse desde otra red. En nuestro caso, la PC y el teléfono compartían la Wi-Fi.
+Con la prueba del celular vi el mismo resultado en pantallas de tamaños distintos. También aclaré algo al escribir el informe: conectarse desde otro dispositivo no significa conectarse desde otra red. En esta prueba, la PC y el teléfono compartían la Wi-Fi.
 
 ## 11. Entrega en GitHub
 
