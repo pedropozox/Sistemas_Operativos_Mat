@@ -34,7 +34,7 @@ Para documentar otra partida, toma una captura desde el dispositivo que se conec
 - El código de la sala.
 - Los nombres de ambos jugadores y el tablero con fichas.
 
-Las capturas actuales demuestran acceso desde otro dispositivo en la misma red local. No se ha probado acceso desde otra Wi-Fi ni con datos móviles. El pull request sigue pendiente de autorización.
+Las capturas actuales demuestran acceso desde otro dispositivo en la misma red local. No se ha probado acceso desde otra Wi-Fi ni con datos móviles. El informe y el HTML están incluidos en el [pull request #5: juego](https://github.com/pedropozox/Sistemas_Operativos_Mat/pull/5), abierto como borrador para revisión.
 
 ## Si la página no abre
 
