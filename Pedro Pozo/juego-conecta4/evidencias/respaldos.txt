@@ -1,0 +1,9 @@
+Pedro Pozo y Jessica Ortiz - Copias de seguridad
+Respaldo verificado: /var/backups/conecta4/conecta4-2026-12-10_095809_970648827.db
+total 56K
+-rw------- 1 conecta4 conecta4 28K Dec 10 09:55 conecta4-2026-12-10_095509_962517616.db
+-rw------- 1 conecta4 conecta4 28K Dec 10 09:58 conecta4-2026-12-10_095809_970648827.db
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+35 2 * * * conecta4 /usr/local/bin/conecta4-backup 2>&1 | logger -t conecta4-backup
+Timezone=America/Guayaquil

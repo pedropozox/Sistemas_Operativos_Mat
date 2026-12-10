@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+DB=/var/lib/conecta4/conecta4.db
+DEST=/var/backups/conecta4
+test -f "$DB"
+mkdir -p "$DEST"
+cd "$DEST"
+BACKUP="$DEST/conecta4-$(date +%F_%H%M%S_%N).db"
+sqlite3 "$DB" ".backup '$BACKUP'"
+test "$(sqlite3 "$BACKUP" 'PRAGMA integrity_check;')" = ok
+find "$DEST" -maxdepth 1 -type f -name 'conecta4-*.db' -mtime +7 -delete
+printf 'Respaldo verificado: %s\n' "$BACKUP"

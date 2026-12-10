@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conecta 4 entre dos computadoras y descubre cómo publiqué el juego en Ubuntu Server. Pedro Pozo.">
+  <title>Cuatro — Jugamos en la misma red</title>
+  <link rel="icon" href="static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/style.css">
+  <script src="static/game.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#jugar">Saltar al juego</a>
+<header class="header wrap">
+  <a class="logo" href="#" aria-label="Cuatro, inicio"><span class="logo-mark" aria-hidden="true">••<br>••</span>cuatro<span class="logo-period">.</span></a>
+  <nav aria-label="Principal"><a href="#jugar">El juego</a><a href="#despliegue">El despliegue</a><a href="#quiz">El quiz</a></nav>
+  <span id="connection" class="connection"><i></i> Conectando…</span>
+</header>
+<main>
+  <section class="hero wrap" id="jugar">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="tiny-plus">✳</span> SISTEMAS OPERATIVOS · LABORATORIO EN RED</p>
+      <h1>Una conexión.<br>Dos jugadores.<br><span>Cuatro en línea.</span></h1>
+      <p class="lead">La siguiente ficha la pone tu compa.<br>Conéctense a la misma red, compartan una sala<br class="desktop-break"> y dejen que Ubuntu lleve la partida.</p>
+      <div class="lobby" id="lobby">
+        <div class="card-heading"><h2>¿Jugamos?</h2><span class="tag">2 PERSONAS</span></div>
+        <form id="room-form">
+          <label for="name">Tu nombre</label>
+          <input id="name" name="name" autocomplete="given-name" maxlength="24" minlength="2" placeholder="Así te verá tu compa" required>
+          <button class="button primary" id="create" type="submit">Crear una sala <span aria-hidden="true">↗</span></button>
+          <div class="or"><span>o entra a una que ya existe</span></div>
+          <div class="join-row"><label class="sr-only" for="code">Código de la sala</label><input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CÓDIGO" aria-describedby="code-help"><button class="button secondary" id="join" type="button">Entrar <span aria-hidden="true">→</span></button></div>
+          <small id="code-help">Pídele a tu compa el código de 6 caracteres.</small>
+        </form>
+      </div>
+      <div id="room-panel" class="lobby" hidden>
+        <div class="card-heading"><h2>Esta es su sala</h2><span class="tag" id="your-seat"></span></div>
+        <div class="room-code"><strong id="active-code"></strong><button class="text-button" id="copy-link" type="button">Copiar enlace ↗</button></div>
+        <p id="room-help">Comparte el enlace y espera a tu compañero.</p>
+        <button class="button secondary" id="leave" type="button">Salir / otra partida</button>
+      </div>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+      <div class="authors"><div class="avatars" aria-hidden="true"><span>PP</span></div><p>Hecho por <strong>Pedro Pozo</strong><br><span>Del código a mi servidor Ubuntu.</span></p></div>
+    </div>
+    <div class="game-side">
+      <div class="game-top"><span class="pill">CONECTA 4</span><span class="game-meta">7 columnas · 6 filas</span></div>
+      <div class="score-strip"><div><i class="player-dot coral"></i><span id="player-one">Jugador 1</span><b>1</b></div><span class="versus">vs.</span><div><i class="player-dot yellow"></i><span id="player-two">Jugador 2</span><b>2</b></div></div>
+      <div class="board-shell">
+        <div id="columns" class="columns" aria-label="Elige una columna"></div>
+        <div id="board" class="board" role="table" aria-label="Tablero de Conecta 4"></div>
+      </div>
+      <div class="board-caption"><span class="status-dot" aria-hidden="true"></span><p id="turn" aria-live="polite">Crea una sala para poner la primera ficha.</p><span id="move-count">00 jugadas</span></div>
+      <div class="rules"><span class="rule-icon" aria-hidden="true">↘</span><p><strong>Fácil de empezar. Difícil de dejar.</strong><br>Elige una columna. La ficha cae hasta abajo. Une cuatro en horizontal, vertical o diagonal para ganar.</p></div>
+    </div>
+  </section>
+  <div class="ticker" aria-label="Tecnologías utilizadas"><div class="wrap"><span>HTML + CSS + JS</span><b>✳</b><span>FLASK</span><b>✳</b><span>SQLITE</span><b>✳</b><span>NGINX</span><b>✳</b><span>UBUNTU SERVER</span><b>✳</b><span>UNA MISMA RED</span></div></div>
+
+  <section class="section wrap" id="despliegue">
+    <div class="section-heading"><div><p class="eyebrow">LO QUE HAY DETRÁS DEL TABLERO</p><h2>Jugar es la parte fácil.<br><span>Así lo puse en línea.</span></h2></div><p>La página vive en mi máquina virtual. Cada ficha viaja al servidor, se valida y se guarda. El otro navegador consulta el tablero actualizado.</p></div>
+    <div class="architecture" aria-label="Recorrido de una jugada"><div><span>01 / CLIENTES</span><strong>Tu PC + la de tu compa</strong><small>Abren la misma dirección y sala</small></div><b aria-hidden="true">→</b><div><span>02 / ENTRADA</span><strong>nginx · puerto 80</strong><small>Recibe las peticiones en /juego/</small></div><b aria-hidden="true">→</b><div><span>03 / REGLAS</span><strong>Gunicorn + Flask</strong><small>Revisa de quién es el turno</small></div><b aria-hidden="true">→</b><div><span>04 / MEMORIA</span><strong>SQLite</strong><small>Conserva salas, jugadores y fichas</small></div></div>
+    <div class="steps">
+      <article class="step"><span class="step-num">01</span><h3>Preparé Ubuntu</h3><p>Usé la VM con adaptador puente para obtener una IP de la red. Preparé Python, nginx y las herramientas necesarias.</p><code>sudo apt install python3-venv nginx sqlite3 ufw</code></article>
+      <article class="step"><span class="step-num">02</span><h3>Separé código y datos</h3><p>La cuenta <strong>conecta4</strong> ejecuta el servicio. El programa está en <code>/opt/conecta4</code> y los datos, en <code>/var/lib/conecta4</code>.</p><code>sudo chmod 700 /var/lib/conecta4</code></article>
+      <article class="step"><span class="step-num">03</span><h3>Lo dejé como servicio</h3><p>Gunicorn escucha dentro de la VM, en el puerto 8001. systemd arranca el juego junto con Ubuntu y reinicia el proceso si falla.</p><code>sudo systemctl enable --now conecta4</code></article>
+      <article class="step"><span class="step-num">04</span><h3>Abrí la puerta correcta</h3><p>nginx publica <code>/juego/</code> en el puerto 80. UFW permite SSH y HTTP. La biblioteca anterior conserva su dirección.</p><code>sudo nginx -t &amp;&amp; sudo systemctl reload nginx</code></article>
+    </div>
+    <details class="technical"><summary>Ver comandos de comprobación y respaldo <span>+</span></summary><div class="technical-grid"><div><h3>¿Sigue funcionando?</h3><pre><code>systemctl is-active conecta4 nginx
+curl http://127.0.0.1/juego/api/health
+sudo ufw status verbose
+journalctl -u conecta4 -n 20 --no-pager</code></pre></div><div><h3>¿Y las partidas?</h3><p>Se guardan en <code>conecta4.db</code>. Recargar la página recupera la sala usando la credencial de ese navegador. El respaldo usa <code>.backup</code> de SQLite, no una copia del archivo mientras se escribe.</p><pre><code>sudo -u conecta4 /usr/local/bin/conecta4-backup</code></pre></div></div></details>
+  </section>
+
+  <section class="connect-section" id="conectarse"><div class="wrap connect-inner"><div><p class="eyebrow">AHORA LE TOCA A TU COMPA</p><h2>Otro computador.<br>El mismo tablero.</h2><p>No necesita instalar el juego, Python ni Ubuntu.<br>Solo un navegador y acceso a la misma red.</p></div><div class="connect-card"><ol><li>Conectarse a la misma red Wi-Fi.</li><li>Abrir esta dirección en su navegador:</li></ol><div class="url-row"><code id="share-url">Abre esta página desde el servidor.</code><button id="copy-url" class="text-button" type="button">Copiar</button></div><ol start="3"><li>Escribir su nombre y el código de tu sala.</li><li>Alternar los turnos y comprobar que ambos ven cada ficha.</li></ol><p class="connect-note">Si la dirección dice <strong>localhost</strong> o <strong>127.0.0.1</strong>, es una vista local: usa la IP de Ubuntu. Puedes consultarla con <code>hostname -I</code>.</p></div></div></section>
+
+  <section class="section wrap quiz-section" id="quiz"><div class="quiz-intro"><p class="eyebrow">UN RETO EXTRA</p><h2>¿Quién mantiene<br><span>vivo el juego?</span></h2><p>Seis preguntas cortas sobre lo que acabamos de montar. Si te equivocas, aquí mismo vemos por qué.</p><span class="quiz-sticker" aria-hidden="true">APRENDER<br>JUGANDO ✳</span></div><div class="quiz-card"><div class="card-heading"><span id="quiz-progress" class="eyebrow">PREGUNTA 01 / 06</span><span id="quiz-score" class="tag">0 ACIERTOS</span></div><progress id="quiz-bar" max="6" value="0" aria-label="Progreso del quiz"></progress><h3 id="quiz-question"></h3><div id="quiz-options"></div><p id="quiz-feedback" role="status" aria-live="polite"></p><button id="quiz-next" class="button primary" type="button" hidden>Siguiente pregunta →</button><p class="quiz-note">Este quiz es individual y se reinicia al recargar. Las partidas de Conecta 4 sí se guardan en el servidor.</p></div></section>
+</main>
+<footer class="wrap footer"><a class="logo" href="#">cuatro<span class="logo-period">.</span></a><p>Pedro Pozo<br><span>Sistemas Operativos · Diciembre de 2026</span></p><a href="#despliegue">Del navegador al servidor ↑</a></footer>
+<noscript><p class="noscript">Activa JavaScript para jugar. La explicación del despliegue se puede leer sin JavaScript.</p></noscript>
+</body>
+</html>

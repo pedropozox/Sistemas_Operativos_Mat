@@ -1,0 +1,24 @@
+Pedro Pozo y Jessica Ortiz - Cuatro en Ubuntu
+10.10.9.95
+● conecta4.service - Cuatro - juego de Pedro Pozo y Jessica Ortiz
+     Loaded: loaded (/etc/systemd/system/conecta4.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-10 09:55:02 -05; 3min 2s ago
+   Main PID: 1515 (gunicorn)
+      Tasks: 3 (limit: 2315)
+     Memory: 43.7M (peak: 44.0M)
+        CPU: 957ms
+     CGroup: /system.slice/conecta4.service
+             ├─1515 /opt/conecta4/venv/bin/python3 /opt/conecta4/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8001 --access-logfile - --error-logfile - app:app
+             ├─1565 /opt/conecta4/venv/bin/python3 /opt/conecta4/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8001 --access-logfile - --error-logfile - app:app
+             └─1566 /opt/conecta4/venv/bin/python3 /opt/conecta4/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8001 --access-logfile - --error-logfile - app:app
+
+Dec 10 09:57:54 ubuntu-server gunicorn[1566]: 127.0.0.1 - - [10/Dec/2026:09:57:54 -0500] "GET /api/rooms/QEVPB9 HTTP/1.0" 200 322 "http://10.10.9.95/juego/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+SALUD
+{"ok":true,"service":"conecta4"}
+
+BIBLIOTECA_ANTERIOR
+{"ok":true}
+
+ARRANQUE_AUTOMATICO
+enabled
+enabled

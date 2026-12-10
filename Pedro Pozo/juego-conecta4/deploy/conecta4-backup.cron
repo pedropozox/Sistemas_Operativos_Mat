@@ -1,0 +1,3 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+35 2 * * * conecta4 /usr/local/bin/conecta4-backup 2>&1 | logger -t conecta4-backup

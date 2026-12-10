@@ -1,0 +1,66 @@
+Collecting Flask==3.1.3 (from -r /opt/conecta4/requirements.txt (line 1))
+  Using cached flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting gunicorn==23.0.0 (from -r /opt/conecta4/requirements.txt (line 2))
+  Using cached gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+Collecting Werkzeug==3.1.9 (from -r /opt/conecta4/requirements.txt (line 3))
+  Using cached werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting click==8.5.1 (from -r /opt/conecta4/requirements.txt (line 4))
+  Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting blinker>=1.9.0 (from Flask==3.1.3->-r /opt/conecta4/requirements.txt (line 1))
+  Using cached blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting itsdangerous>=2.2.0 (from Flask==3.1.3->-r /opt/conecta4/requirements.txt (line 1))
+  Using cached itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting jinja2>=3.1.2 (from Flask==3.1.3->-r /opt/conecta4/requirements.txt (line 1))
+  Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting markupsafe>=2.1.1 (from Flask==3.1.3->-r /opt/conecta4/requirements.txt (line 1))
+  Using cached markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting packaging (from gunicorn==23.0.0->-r /opt/conecta4/requirements.txt (line 2))
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Using cached flask-3.1.3-py3-none-any.whl (103 kB)
+Using cached gunicorn-23.0.0-py3-none-any.whl (85 kB)
+Using cached werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Using cached click-8.5.1-py3-none-any.whl (126 kB)
+Using cached blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Using cached itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Using cached markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Installing collected packages: packaging, markupsafe, itsdangerous, click, blinker, Werkzeug, jinja2, gunicorn, Flask
+Successfully installed Flask-3.1.3 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 gunicorn-23.0.0 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.4
+Ruta /juego/ incluida en /etc/nginx/sites-available/biblioteca
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+Created symlink /etc/systemd/system/multi-user.target.wants/conecta4.service → /etc/systemd/system/conecta4.service.
+Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable nginx
+Synchronizing state of cron.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable cron
+Skipping adding existing rule
+Skipping adding existing rule (v6)
+Skipping adding existing rule
+Skipping adding existing rule (v6)
+Firewall is active and enabled on system startup
+{"ok":true,"service":"conecta4"}
+{"ok":true,"service":"conecta4"}
+Respaldo verificado: /var/backups/conecta4/conecta4-2026-12-10_095509_962517616.db
+● conecta4.service - Cuatro - juego de Pedro Pozo y Jessica Ortiz
+     Loaded: loaded (/etc/systemd/system/conecta4.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-10 09:55:02 -05; 7s ago
+   Main PID: 1515 (gunicorn)
+      Tasks: 3 (limit: 2315)
+     Memory: 42.2M (peak: 42.5M)
+        CPU: 560ms
+     CGroup: /system.slice/conecta4.service
+             ├─1515 /opt/conecta4/venv/bin/python3 /opt/conecta4/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8001 --access-logfile - --error-logfile - app:app
+             ├─1565 /opt/conecta4/venv/bin/python3 /opt/conecta4/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8001 --access-logfile - --error-logfile - app:app
+             └─1566 /opt/conecta4/venv/bin/python3 /opt/conecta4/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8001 --access-logfile - --error-logfile - app:app
+
+Dec 10 09:55:02 ubuntu-server systemd[1]: Started conecta4.service - Cuatro - juego de Pedro Pozo y Jessica Ortiz.
+Dec 10 09:55:03 ubuntu-server gunicorn[1515]: [2026-12-10 09:55:03 -0500] [1515] [INFO] Starting gunicorn 23.0.0
+Dec 10 09:55:03 ubuntu-server gunicorn[1515]: [2026-12-10 09:55:03 -0500] [1515] [INFO] Listening at: http://127.0.0.1:8001 (1515)
+Dec 10 09:55:03 ubuntu-server gunicorn[1515]: [2026-12-10 09:55:03 -0500] [1515] [INFO] Using worker: sync
+Dec 10 09:55:03 ubuntu-server gunicorn[1565]: [2026-12-10 09:55:03 -0500] [1565] [INFO] Booting worker with pid: 1565
+Dec 10 09:55:03 ubuntu-server gunicorn[1566]: [2026-12-10 09:55:03 -0500] [1566] [INFO] Booting worker with pid: 1566
+Dec 10 09:55:09 ubuntu-server gunicorn[1566]: 127.0.0.1 - - [10/Dec/2026:09:55:09 -0500] "GET /api/health HTTP/1.0" 200 33 "-" "curl/8.5.0"
+Dec 10 09:55:09 ubuntu-server gunicorn[1566]: 127.0.0.1 - - [10/Dec/2026:09:55:09 -0500] "GET /api/health HTTP/1.0" 200 33 "-" "curl/8.5.0"
+La biblioteca conserva su sitio. El juego está en http://IP-DE-UBUNTU/juego/

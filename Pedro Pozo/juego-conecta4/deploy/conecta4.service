@@ -1,0 +1,22 @@
+[Unit]
+Description=Cuatro - juego de Pedro Pozo
+After=network.target
+
+[Service]
+User=conecta4
+Group=conecta4
+WorkingDirectory=/opt/conecta4
+Environment=DATA_DIR=/var/lib/conecta4
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/conecta4/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8001 --access-logfile - --error-logfile - app:app
+Restart=always
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/conecta4
+
+[Install]
+WantedBy=multi-user.target

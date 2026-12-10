@@ -1,0 +1,17 @@
+Pedro Pozo y Jessica Ortiz - Permisos y firewall
+conecta4:x:997:987::/opt/conecta4:/usr/sbin/nologin
+drwxr-x--- 7 root     conecta4 4096 Dec 10 09:56 /opt/conecta4
+drwx------ 2 conecta4 conecta4 4096 Dec 10 09:55 /var/backups/conecta4
+drwx------ 2 conecta4 conecta4 4096 Dec 10 09:58 /var/lib/conecta4
+-rw------- 1 conecta4 conecta4 28672 Dec 10 09:57 /var/lib/conecta4/conecta4.db
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere
+80/tcp                     ALLOW IN    Anywhere
+22/tcp (v6)                ALLOW IN    Anywhere (v6)
+80/tcp (v6)                ALLOW IN    Anywhere (v6)

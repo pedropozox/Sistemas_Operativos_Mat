@@ -1,0 +1,20 @@
+test_authorization_and_no_token_disclosure (test_game.GameTest.test_authorization_and_no_token_disclosure) ... ok
+test_both_diagonals (test_game.GameTest.test_both_diagonals) ... ok
+test_cannot_play_before_second_player (test_game.GameTest.test_cannot_play_before_second_player) ... ok
+test_draw_on_last_free_cell (test_game.GameTest.test_draw_on_last_free_cell) ... ok
+test_full_column_does_not_change_turn (test_game.GameTest.test_full_column_does_not_change_turn) ... ok
+test_game_survives_new_application_instance (test_game.GameTest.test_game_survives_new_application_instance) ... ok
+test_horizontal_victory (test_game.GameTest.test_horizontal_victory) ... ok
+test_invalid_inputs_and_unknown_room (test_game.GameTest.test_invalid_inputs_and_unknown_room) ... ok
+test_no_wraparound_victory (test_game.GameTest.test_no_wraparound_victory) ... ok
+test_page_health_and_prefix_assets (test_game.GameTest.test_page_health_and_prefix_assets) ... ok
+test_stale_and_simultaneous_move (test_game.GameTest.test_stale_and_simultaneous_move) ... ok
+test_token_from_other_room_cannot_play (test_game.GameTest.test_token_from_other_room_cannot_play) ... ok
+test_turns_and_gravity (test_game.GameTest.test_turns_and_gravity) ... ok
+test_vertical_victory_and_finished_game (test_game.GameTest.test_vertical_victory_and_finished_game) ... ok
+test_waiting_room_and_full_room (test_game.GameTest.test_waiting_room_and_full_room) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.854s
+
+OK

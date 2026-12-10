@@ -1,0 +1,11 @@
+Pedro Pozo y Jessica Ortiz - Persistencia tras reiniciar el servicio
+Prueba realizada desde el PC anfitrion con un cliente HTTP de prueba.
+No sustituye la prueba pendiente desde el PC de la companera.
+Sala: QEVPB9
+Fichas antes: 2
+Fichas despues: 2
+PID anterior: 1515
+PID nuevo: 2779
+Tablero, jugadores y version identicos: True
+Resultado: servicio recuperado y partida conservada
+No se reinicio la VM completa en esta comprobacion.
